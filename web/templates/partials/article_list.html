@@ -1,0 +1,44 @@
+{% for article in articles %}
+<div class="article-card" onclick="window.location='/narrative/{{ article.id }}'" style="cursor:pointer;">
+    <div class="article-header">
+        <span class="article-threat threat-{{ article.threat_level or 1 }}">{{ article.threat_level or '?' }}</span>
+        <span class="article-category" style="background-color: {{ domain_colors.get(article.primary_category, '#666') }}20; color: {{ domain_colors.get(article.primary_category, '#666') }}; border: 1px solid {{ domain_colors.get(article.primary_category, '#666') }}40;">
+            {{ domain_labels.get(article.primary_category, article.primary_category or 'Unknown') }}
+        </span>
+        {% if article.translation_detected %}
+        <span class="article-flag" title="Possible foreign origin: {{ article.suspected_source_language }}">&#9873;</span>
+        {% endif %}
+        {% if article.wedge_narrative_detected %}
+        <span class="article-flag wedge" title="Wedge narrative: {{ article.wedge_target_relationship }}">&#9878;</span>
+        {% endif %}
+    </div>
+    <a href="/narrative/{{ article.id }}" class="article-title" onclick="event.stopPropagation();">
+        {{ article.title or 'No title' }}
+    </a>
+    <div class="article-meta">
+        {{ article.source_name }} | {{ article.published_date or article.collected_date }}
+        {% if article.language and article.language != 'en' %}
+         | <span class="lang-tag">{{ article.language | upper }}</span>
+        {% endif %}
+    </div>
+    {% if article.summary %}
+    <div class="article-summary">{{ article.summary }}</div>
+    {% endif %}
+</div>
+{% endfor %}
+
+{% if not articles %}
+<div class="no-results">No articles found for the selected filters.</div>
+{% endif %}
+
+{% if has_more %}
+<div class="load-more">
+    <button hx-get="/api/articles?page={{ page + 1 }}&days={{ days_back }}&category={{ category }}&min_threat={{ min_threat }}"
+            hx-target="#article-feed"
+            hx-swap="beforeend"
+            hx-select=".article-card, .load-more"
+            class="btn btn-secondary">
+        Load More
+    </button>
+</div>
+{% endif %}

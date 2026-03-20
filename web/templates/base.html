@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}European Gray Zone Monitor{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+    <script src="https://unpkg.com/htmx.org@2.0.4"></script>
+    {% block head %}{% endblock %}
+</head>
+<body>
+    <div class="header">
+        <div class="header-top">
+            <h1><a href="/" style="color: inherit; text-decoration: none;">EUROPEAN GRAY ZONE MONITOR</a></h1>
+            <div class="header-controls">
+                <label for="days-select">Period:</label>
+                <select id="days-select" onchange="updateDays(this.value)">
+                    <option value="1" {{ 'selected' if days_back == 1 }}>24h</option>
+                    <option value="3" {{ 'selected' if days_back == 3 }}>3 days</option>
+                    <option value="7" {{ 'selected' if days_back == 7 }}>7 days</option>
+                    <option value="14" {{ 'selected' if days_back == 14 }}>14 days</option>
+                    <option value="30" {{ 'selected' if days_back == 30 }}>30 days</option>
+                </select>
+                <a href="/events?days={{ days_back }}" class="nav-link">Events</a>
+                <a href="/narratives?days={{ days_back }}" class="nav-link">Narratives</a>
+                <a href="/briefing?days={{ days_back }}" class="nav-link">Full Briefing</a>
+            </div>
+        </div>
+        <div class="header-meta">
+            <span>Daily Briefing: {{ date }}</span>
+            <span>Analysis Period: {{ days_back }} days</span>
+            <span>
+                Threat Level:
+                <span class="threat-badge" style="background-color: {{ threat_color }};">{{ threat_level }}</span>
+            </span>
+            <span class="generated-time">Updated: {{ generated_time }}</span>
+        </div>
+    </div>
+
+    <div class="container">
+        {% block content %}{% endblock %}
+    </div>
+
+    <div class="footer">
+        Generated: {{ generated_time }} | European Gray Zone Monitor |
+        Data freshness: Last {{ days_back }} days
+    </div>
+
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+
+{% block title %}Narrative Events - Gray Zone Monitor{% endblock %}
+
+{% block content %}
+    <div class="card" style="margin-bottom: 20px;">
+        <h2>Narrative Events</h2>
+        <p style="color:#8892b0; font-size:0.85em; margin-bottom:12px;">
+            Analyzed articles with threat assessment, category classification, and wedge narrative detection.
+            Click any row for full analysis details.
+        </p>
+        <div class="event-filters">
+            <form method="get" action="/narratives" style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+                <select name="category" onchange="this.form.submit()">
+                    <option value="">All Categories</option>
+                    {% for key, label in domain_labels.items() %}
+                    <option value="{{ key }}" {{ 'selected' if category == key }}>{{ label }}</option>
+                    {% endfor %}
+                </select>
+                <select name="threat" onchange="this.form.submit()">
+                    <option value="0" {{ 'selected' if min_threat == 0 }}>All Threat Levels</option>
+                    <option value="2" {{ 'selected' if min_threat == 2 }}>Threat 2+</option>
+                    <option value="3" {{ 'selected' if min_threat == 3 }}>Threat 3+</option>
+                    <option value="4" {{ 'selected' if min_threat == 4 }}>Threat 4+</option>
+                    <option value="5" {{ 'selected' if min_threat == 5 }}>Critical Only</option>
+                </select>
+                <select name="days" onchange="this.form.submit()">
+                    <option value="1" {{ 'selected' if days_back == 1 }}>24h</option>
+                    <option value="3" {{ 'selected' if days_back == 3 }}>3 days</option>
+                    <option value="7" {{ 'selected' if days_back == 7 }}>7 days</option>
+                    <option value="14" {{ 'selected' if days_back == 14 }}>14 days</option>
+                    <option value="30" {{ 'selected' if days_back == 30 }}>30 days</option>
+                </select>
+                <select name="lang" onchange="this.form.submit()">
+                    <option value="" {{ 'selected' if not language }}>All Languages</option>
+                    <option value="en" {{ 'selected' if language == 'en' }}>English</option>
+                    <option value="fr" {{ 'selected' if language == 'fr' }}>French</option>
+                    <option value="de" {{ 'selected' if language == 'de' }}>German</option>
+                    <option value="pl" {{ 'selected' if language == 'pl' }}>Polish</option>
+                </select>
+                <label style="display:flex; align-items:center; gap:4px; color:#8892b0; font-size:0.85em; cursor:pointer;">
+                    <input type="checkbox" name="wedge" value="1" {{ 'checked' if wedge_only }} onchange="this.form.submit()"
+                           style="accent-color:#e67e22;">
+                    Wedge Only
+                </label>
+                <input type="text" name="q" placeholder="Search..." value="{{ search }}"
+                       style="background:#0f3460; color:#ccd6f6; border:1px solid #1a4a7a; border-radius:4px; padding:5px 8px; font-size:0.85em; width:140px;">
+                <button type="submit" class="btn">Filter</button>
+            </form>
+        </div>
+        <p style="color:#8892b0; font-size:0.85em; margin-top:8px;">{{ total }} narrative events found</p>
+    </div>
+
+    <div class="card">
+        <table class="event-table">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Threat</th>
+                    <th>Category</th>
+                    <th>Source</th>
+                    <th>Title</th>
+                    <th>Flags</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for article in articles %}
+                <tr class="event-row" onclick="window.location='/narrative/{{ article.id }}'">
+                    <td style="white-space:nowrap; font-size:0.85em;">{{ (article.published_date or article.collected_date or '')[:10] }}</td>
+                    <td>
+                        <span class="article-threat threat-{{ article.threat_level or 1 }}">{{ article.threat_level or '?' }}</span>
+                    </td>
+                    <td>
+                        <span class="event-type-badge" style="background:{{ domain_colors.get(article.primary_category, '#666') }};">
+                            {{ domain_labels.get(article.primary_category, article.primary_category or 'Unknown') }}
+                        </span>
+                    </td>
+                    <td style="font-size:0.85em; color:#8892b0; max-width:120px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">
+                        {{ article.source_name }}
+                        {% if article.language and article.language != 'en' %}
+                        <span class="lang-tag">{{ article.language | upper }}</span>
+                        {% endif %}
+                    </td>
+                    <td class="event-summary-cell" style="max-width:400px;">
+                        {{ (article.title or '')[:100] }}{% if article.title and article.title|length > 100 %}...{% endif %}
+                    </td>
+                    <td style="white-space:nowrap;">
+                        {% if article.wedge_narrative_detected %}
+                        <span title="Wedge narrative: {{ article.wedge_target_relationship }}" style="color:#e67e22; cursor:help;">&#9878;</span>
+                        {% endif %}
+                        {% if article.translation_detected %}
+                        <span title="Foreign origin: {{ article.suspected_source_language }}" style="color:#e74c3c; cursor:help;">&#9873;</span>
+                        {% endif %}
+                        {% if article.coordination_score and article.coordination_score > 0.5 %}
+                        <span title="Coordination score: {{ '%.2f' % article.coordination_score }}" style="color:#f1c40f; cursor:help;">&#9733;</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="6" class="no-results">No narrative events found matching your filters.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        {% if has_more %}
+        <div style="text-align:center; padding:15px;">
+            <a href="/narratives?category={{ category }}&threat={{ min_threat }}&days={{ days_back }}&lang={{ language }}&wedge={{ '1' if wedge_only else '0' }}&q={{ search }}&page={{ page + 1 }}"
+               class="btn">Load More</a>
+        </div>
+        {% endif %}
+    </div>
+{% endblock %}

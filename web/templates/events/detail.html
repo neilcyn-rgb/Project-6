@@ -1,0 +1,243 @@
+{% extends "base.html" %}
+
+{% block title %}Event #{{ event.id }} - {{ type_label }} - Gray Zone Monitor{% endblock %}
+
+{% block content %}
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <a href="/">Dashboard</a> &rsaquo;
+        <a href="/events">Events</a> &rsaquo;
+        <span>Event #{{ event.id }}</span>
+    </div>
+
+    <div class="event-detail-grid">
+        <!-- Left column: Event details -->
+        <div class="event-detail-main">
+            <!-- Summary card -->
+            <div class="card">
+                <div style="display:flex; align-items:center; gap:12px; margin-bottom:15px;">
+                    <span class="event-type-badge" style="background:{{ type_color }}; font-size:0.95em; padding:4px 14px;">
+                        {{ type_label }}
+                    </span>
+                    <span class="article-threat threat-{{ event.severity }}" style="width:28px;height:28px;font-size:0.85em;">
+                        {{ event.severity }}
+                    </span>
+                    <span style="color:#8892b0;">{{ event.event_date }}{% if event.event_time %} {{ event.event_time }}{% endif %}</span>
+                </div>
+
+                <h2 style="color:#ccd6f6; border:none; padding:0; margin-bottom:10px;">
+                    {{ event.location_text or 'Unknown Location' }}
+                    {% if event.country %}<span style="color:#8892b0; font-size:0.8em;">({{ event.country }})</span>{% endif %}
+                </h2>
+
+                {% if event.summary %}
+                <p style="color:#a8b2d1; line-height:1.6; margin-bottom:15px;">{{ event.summary }}</p>
+                {% endif %}
+
+                <div style="display:flex; gap:20px; color:#8892b0; font-size:0.85em;">
+                    <span>Confidence: {{ '%.0f' % (event.confidence * 100) if event.confidence else 'N/A' }}%</span>
+                    <span>Source: {{ event.source_name or 'Unknown' }}</span>
+                    {% if event.verified %}<span style="color:#64ffda;">Verified</span>{% endif %}
+                </div>
+
+                {% if event.source_url %}
+                <div style="margin-top:10px;">
+                    <a href="{{ event.source_url }}" target="_blank" class="btn" style="font-size:0.8em;">
+                        View Source &rarr;
+                    </a>
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- Type-specific details -->
+            {% if event.details %}
+            <div class="card">
+                <h2>{{ type_label }} Details</h2>
+                <table class="detail-table">
+                    {% set d = event.details %}
+
+                    {% if event.event_type == 'drone' %}
+                    <tr><th>Drone Type</th><td>{{ d.drone_type or 'Unknown' }}</td></tr>
+                    <tr><th>Estimated Size</th><td>{{ d.estimated_size or 'N/A' }}</td></tr>
+                    <tr><th>Flight Pattern</th><td>{{ d.flight_pattern or 'N/A' }}</td></tr>
+                    <tr><th>Duration</th><td>{{ d.duration_minutes or 'N/A' }} min</td></tr>
+                    <tr><th>Altitude</th><td>{{ d.altitude_feet or 'N/A' }} ft</td></tr>
+                    <tr><th>Nearest Sensitive Site</th><td>{{ d.nearest_sensitive_site or 'N/A' }} ({{ d.distance_km or '?' }} km)</td></tr>
+                    <tr><th>Official Response</th><td>{{ d.official_response or 'N/A' }}</td></tr>
+                    <tr><th>Scramble</th><td>{{ 'Yes' if d.scramble_occurred else 'No' }}</td></tr>
+
+                    {% elif event.event_type == 'shadow_fleet' %}
+                    <tr><th>Vessel Name</th><td>{{ d.vessel_name or 'Unknown' }}</td></tr>
+                    <tr><th>IMO</th><td>{{ d.vessel_imo or 'N/A' }}</td></tr>
+                    <tr><th>Flag</th><td>{{ d.vessel_flag or 'N/A' }}</td></tr>
+                    <tr><th>Vessel Type</th><td>{{ d.vessel_type or 'N/A' }}</td></tr>
+                    <tr><th>Activity</th><td>{{ d.activity_type or 'N/A' }}</td></tr>
+                    <tr><th>AIS Status</th><td>{{ d.ais_status or 'N/A' }}</td></tr>
+                    <tr><th>Cargo</th><td>{{ d.cargo_type or 'N/A' }}</td></tr>
+                    <tr><th>Sanctions List</th><td>{{ 'YES — ' ~ d.sanctions_list_name if d.on_sanctions_list else 'No' }}</td></tr>
+                    <tr><th>Insurance</th><td>{{ d.insurance_status or 'N/A' }}</td></tr>
+
+                    {% elif event.event_type == 'cyber' %}
+                    <tr><th>Attack Type</th><td>{{ d.attack_type or 'Unknown' }}</td></tr>
+                    <tr><th>Target Sector</th><td>{{ d.target_sector or 'N/A' }}</td></tr>
+                    <tr><th>Target Org</th><td>{{ d.target_organization or 'N/A' }}</td></tr>
+                    <tr><th>Attributed Actor</th><td>{{ d.attributed_actor or 'Unattributed' }}</td></tr>
+                    <tr><th>Attribution Confidence</th><td>{{ d.attribution_confidence or 'N/A' }}</td></tr>
+                    <tr><th>TTPs</th><td>{{ d.ttps or 'N/A' }}</td></tr>
+                    <tr><th>CVEs</th><td>{{ d.cve_ids or 'N/A' }}</td></tr>
+                    <tr><th>Successful</th><td>{{ 'Yes' if d.successful else 'No / Unknown' }}</td></tr>
+                    <tr><th>Impact</th><td>{{ d.impact_description or 'N/A' }}</td></tr>
+
+                    {% elif event.event_type == 'diplomatic' %}
+                    <tr><th>Initiating Country</th><td>{{ d.initiating_country or 'N/A' }}</td></tr>
+                    <tr><th>Target Country</th><td>{{ d.target_country or 'N/A' }}</td></tr>
+                    <tr><th>Action</th><td>{{ d.diplomatic_action or 'N/A' }}</td></tr>
+                    <tr><th>Escalation Level</th><td>{{ d.escalation_level or 'N/A' }}</td></tr>
+                    <tr><th>Stated Reason</th><td>{{ d.stated_reason or 'N/A' }}</td></tr>
+                    <tr><th>Organizations</th><td>{{ d.organizations_involved or 'N/A' }}</td></tr>
+                    <tr><th>Response</th><td>{{ d.response_action or 'N/A' }}</td></tr>
+                    {% endif %}
+                </table>
+            </div>
+            {% endif %}
+
+            <!-- Correlated Articles -->
+            {% if matched_articles %}
+            <div class="card">
+                <h2>Correlated Articles ({{ matched_articles|length }})</h2>
+                {% for article in matched_articles %}
+                <div class="article-card">
+                    <div class="article-header">
+                        {% if article.threat_level %}
+                        <span class="article-threat threat-{{ article.threat_level }}">{{ article.threat_level }}</span>
+                        {% endif %}
+                        <span class="article-category" style="background:{{ '#0f3460' }};">
+                            {{ article.primary_category or 'uncategorized' }}
+                        </span>
+                    </div>
+                    <a href="{{ article.url }}" target="_blank" class="article-title">{{ article.title }}</a>
+                    <div class="article-meta">
+                        {{ article.source_name }} | {{ article.published_date or 'Unknown date' }}
+                    </div>
+                    {% if article.summary %}
+                    <div class="article-summary">{{ article.summary[:250] }}{% if article.summary|length > 250 %}...{% endif %}</div>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            <!-- Nearby Events -->
+            {% if nearby_events %}
+            <div class="card">
+                <h2>Nearby Events ({{ nearby_events|length }})</h2>
+                {% for ne in nearby_events %}
+                <div class="event-card" onclick="window.location='/event/{{ ne.id }}'">
+                    <div style="display:flex; align-items:center; gap:8px; margin-bottom:4px;">
+                        <span class="event-type-badge" style="background:{{ type_colors.get(ne.event_type, '#666') if type_colors is defined else '#666' }}; font-size:0.75em;">
+                            {{ ne.event_type|replace('_', ' ')|title }}
+                        </span>
+                        <span class="article-threat threat-{{ ne.severity }}">{{ ne.severity }}</span>
+                        <span style="color:#8892b0; font-size:0.85em;">{{ ne.event_date }}</span>
+                    </div>
+                    <div style="color:#ccd6f6;">{{ ne.location_text or 'Unknown' }}</div>
+                    {% if ne.summary %}
+                    <div style="color:#a8b2d1; font-size:0.85em; margin-top:4px;">{{ ne.summary[:150] }}{% if ne.summary|length > 150 %}...{% endif %}</div>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- Right column: Map + Correlations -->
+        <div class="event-detail-sidebar">
+            <!-- Context Map -->
+            {% if event.latitude and event.longitude %}
+            <div class="card">
+                <h2>Location Context</h2>
+                <div class="event-context-map">
+                    <iframe src="/map/event-context/{{ event.id }}" title="Event Context Map"></iframe>
+                </div>
+                <div style="color:#8892b0; font-size:0.8em; margin-top:6px;">
+                    {{ '%.3f' % event.latitude }}, {{ '%.3f' % event.longitude }}
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- Correlation Scores -->
+            {% if correlations %}
+            <div class="card">
+                <h2>Correlation Analysis</h2>
+                {% set c = correlations[0] %}
+                <div class="correlation-gauges">
+                    <div class="correlation-gauge">
+                        <div class="gauge-label">Temporal</div>
+                        <div class="gauge-bar">
+                            <div class="gauge-fill" style="width:{{ (c.temporal_score or 0) * 100 }}%; background:#3498db;"></div>
+                        </div>
+                        <div class="gauge-value">{{ '%.2f' % (c.temporal_score or 0) }}</div>
+                    </div>
+                    <div class="correlation-gauge">
+                        <div class="gauge-label">Geographic</div>
+                        <div class="gauge-bar">
+                            <div class="gauge-fill" style="width:{{ (c.geographic_score or 0) * 100 }}%; background:#2ecc71;"></div>
+                        </div>
+                        <div class="gauge-value">{{ '%.2f' % (c.geographic_score or 0) }}</div>
+                    </div>
+                    <div class="correlation-gauge">
+                        <div class="gauge-label">Entity</div>
+                        <div class="gauge-bar">
+                            <div class="gauge-fill" style="width:{{ (c.entity_score or 0) * 100 }}%; background:#e67e22;"></div>
+                        </div>
+                        <div class="gauge-value">{{ '%.2f' % (c.entity_score or 0) }}</div>
+                    </div>
+                    <div class="correlation-gauge">
+                        <div class="gauge-label">Combined</div>
+                        <div class="gauge-bar">
+                            <div class="gauge-fill" style="width:{{ (c.combined_score or 0) * 100 }}%; background:#64ffda;"></div>
+                        </div>
+                        <div class="gauge-value">{{ '%.2f' % (c.combined_score or 0) }}</div>
+                    </div>
+                </div>
+
+                {% if c.narrative_spike_detected %}
+                <div style="margin-top:12px; padding:8px 12px; background:#e74c3c20; border-radius:4px; border-left:3px solid #e74c3c;">
+                    <strong style="color:#e74c3c;">Narrative Spike Detected</strong>
+                    {% if c.spike_magnitude %}
+                    <span style="color:#8892b0; font-size:0.85em;"> (magnitude: {{ '%.1f' % c.spike_magnitude }})</span>
+                    {% endif %}
+                </div>
+                {% endif %}
+
+                {% if c.preparation_pattern_detected %}
+                <div style="margin-top:8px; padding:8px 12px; background:#e67e2220; border-radius:4px; border-left:3px solid #e67e22;">
+                    <strong style="color:#e67e22;">Preparation Pattern Detected</strong>
+                </div>
+                {% endif %}
+
+                <div style="margin-top:12px; color:#8892b0; font-size:0.8em;">
+                    Window: {{ c.window_start }} to {{ c.window_end }}<br>
+                    Articles analyzed: {{ c.total_articles or 0 }} ({{ c.relevant_articles or 0 }} relevant)
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- Entities -->
+            {% if event.entities %}
+            <div class="card">
+                <h2>Associated Entities</h2>
+                {% for entity in event.entities %}
+                <div style="padding:6px 0; border-bottom:1px solid #0f3460;">
+                    <span style="color:#64ffda; font-size:0.8em; text-transform:uppercase;">{{ entity.entity_type or 'entity' }}</span><br>
+                    <span style="color:#ccd6f6;">{{ entity.entity_name }}</span>
+                    {% if entity.role %}
+                    <span style="color:#8892b0; font-size:0.85em;"> — {{ entity.role }}</span>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+        </div>
+    </div>
+{% endblock %}

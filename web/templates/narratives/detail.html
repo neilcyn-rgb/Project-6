@@ -1,0 +1,349 @@
+{% extends "base.html" %}
+
+{% block title %}Narrative #{{ article.id }} - {{ domain_labels.get(article.primary_category, 'Analysis') }} - Gray Zone Monitor{% endblock %}
+
+{% block content %}
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <a href="/">Dashboard</a> &rsaquo;
+        <a href="/narratives?days={{ days_back }}">Narratives</a> &rsaquo;
+        <span>Article #{{ article.id }}</span>
+    </div>
+
+    <div class="event-detail-grid">
+        <!-- Left column: Main content -->
+        <div class="event-detail-main">
+            <!-- Summary card -->
+            <div class="card">
+                <div style="display:flex; align-items:center; gap:12px; margin-bottom:15px; flex-wrap:wrap;">
+                    <span class="event-type-badge" style="background:{{ domain_colors.get(article.primary_category, '#666') }}; font-size:0.95em; padding:4px 14px;">
+                        {{ domain_labels.get(article.primary_category, article.primary_category or 'Unknown') }}
+                    </span>
+                    <span class="article-threat threat-{{ article.threat_level or 1 }}" style="width:28px;height:28px;font-size:0.85em;">
+                        {{ article.threat_level or '?' }}
+                    </span>
+                    {% if article.sentiment %}
+                    <span style="color:#8892b0; font-size:0.85em; padding:2px 8px; border:1px solid #1a4a7a; border-radius:4px;">
+                        {{ article.sentiment }}
+                    </span>
+                    {% endif %}
+                    {% if article.wedge_narrative_detected %}
+                    <span style="color:#e67e22; font-size:0.85em; padding:2px 8px; border:1px solid #e67e2260; border-radius:4px; background:#e67e2215;">
+                        &#9878; Wedge Narrative
+                    </span>
+                    {% endif %}
+                    {% if article.translation_detected %}
+                    <span style="color:#e74c3c; font-size:0.85em; padding:2px 8px; border:1px solid #e74c3c60; border-radius:4px; background:#e74c3c15;">
+                        &#9873; Foreign Origin
+                    </span>
+                    {% endif %}
+                </div>
+
+                <h2 style="color:#ccd6f6; border:none; padding:0; margin-bottom:10px; line-height:1.4;">
+                    {{ article.title or 'Untitled Article' }}
+                </h2>
+
+                <div style="display:flex; gap:20px; color:#8892b0; font-size:0.85em; margin-bottom:12px; flex-wrap:wrap;">
+                    <span>{{ article.source_name }}</span>
+                    <span>{{ (article.published_date or article.collected_date or '')[:10] }}</span>
+                    {% if article.language and article.language != 'en' %}
+                    <span class="lang-tag" style="font-size:0.9em;">{{ article.language | upper }}</span>
+                    {% endif %}
+                    <span>Source: {{ article.source_type }}</span>
+                </div>
+
+                {% if article.url %}
+                <div style="margin-bottom:15px;">
+                    <a href="{{ article.url }}" target="_blank" rel="noopener noreferrer" class="btn" style="font-size:0.8em;">
+                        View Original Article &rarr;
+                    </a>
+                </div>
+                {% endif %}
+
+                {% if article.summary %}
+                <div style="color:#a8b2d1; line-height:1.6; padding:12px 15px; background:#0f346040; border-radius:6px; border-left:3px solid {{ domain_colors.get(article.primary_category, '#666') }};">
+                    {{ article.summary }}
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- Analysis Details -->
+            <div class="card">
+                <h2>Analysis Details</h2>
+                <table class="detail-table">
+                    <tr>
+                        <th>Primary Category</th>
+                        <td>
+                            <span class="event-type-badge" style="background:{{ domain_colors.get(article.primary_category, '#666') }};">
+                                {{ domain_labels.get(article.primary_category, article.primary_category or 'Unknown') }}
+                            </span>
+                        </td>
+                    </tr>
+                    {% if secondary_categories %}
+                    <tr>
+                        <th>Secondary Categories</th>
+                        <td>
+                            {% for cat in secondary_categories %}
+                            <span class="event-type-badge" style="background:{{ domain_colors.get(cat, '#666') }}80; font-size:0.75em; margin:2px;">
+                                {{ domain_labels.get(cat, cat) }}
+                            </span>
+                            {% endfor %}
+                        </td>
+                    </tr>
+                    {% endif %}
+                    <tr>
+                        <th>Threat Level</th>
+                        <td>
+                            <span class="article-threat threat-{{ article.threat_level or 1 }}">{{ article.threat_level or '?' }}</span>
+                            <span style="color:#8892b0; font-size:0.85em; margin-left:8px;">
+                                {% if article.threat_level == 5 %}Critical
+                                {% elif article.threat_level == 4 %}High
+                                {% elif article.threat_level == 3 %}Moderate
+                                {% elif article.threat_level == 2 %}Low
+                                {% elif article.threat_level == 1 %}Minimal
+                                {% else %}Unrated{% endif %}
+                            </span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>Sentiment</th>
+                        <td>{{ article.sentiment or 'N/A' }}</td>
+                    </tr>
+                    <tr>
+                        <th>Confidence</th>
+                        <td>{{ '%.0f' % (article.confidence_score * 100) if article.confidence_score else 'N/A' }}%</td>
+                    </tr>
+                    {% if article.attribution %}
+                    <tr>
+                        <th>Attribution</th>
+                        <td>{{ article.attribution }}</td>
+                    </tr>
+                    {% endif %}
+                    {% if article.coordination_score %}
+                    <tr>
+                        <th>Coordination Score</th>
+                        <td>
+                            <div style="display:flex; align-items:center; gap:8px;">
+                                <div style="width:100px; height:8px; background:#0a1628; border-radius:4px; overflow:hidden;">
+                                    <div style="width:{{ (article.coordination_score or 0) * 100 }}%; height:100%; background:#f1c40f; border-radius:4px;"></div>
+                                </div>
+                                <span>{{ '%.2f' % article.coordination_score }}</span>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endif %}
+                    <tr>
+                        <th>Analyzed</th>
+                        <td>{{ article.analyzed_date or 'N/A' }}</td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- Wedge Narrative Details -->
+            {% if article.wedge_narrative_detected %}
+            <div class="card" style="border-left:3px solid #e67e22;">
+                <h2 style="color:#e67e22;">&#9878; Wedge Narrative Analysis</h2>
+                <table class="detail-table">
+                    <tr>
+                        <th>Target Relationship</th>
+                        <td style="color:#e67e22; font-weight:600;">{{ article.wedge_target_relationship or 'Unknown' }}</td>
+                    </tr>
+                    {% if article.wedge_technique %}
+                    <tr>
+                        <th>Technique</th>
+                        <td>{{ article.wedge_technique }}</td>
+                    </tr>
+                    {% endif %}
+                </table>
+                <p style="color:#a8b2d1; font-size:0.85em; margin-top:10px;">
+                    This article has been flagged as potentially targeting alliance cohesion.
+                    Wedge narratives attempt to divide allied nations by exploiting real or
+                    manufactured disagreements.
+                </p>
+            </div>
+            {% endif %}
+
+            <!-- Translation / Foreign Origin -->
+            {% if article.translation_detected %}
+            <div class="card" style="border-left:3px solid #e74c3c;">
+                <h2 style="color:#e74c3c;">&#9873; Foreign Origin Indicators</h2>
+                <table class="detail-table">
+                    <tr>
+                        <th>Suspected Language</th>
+                        <td>{{ article.suspected_source_language or 'Unknown' }}</td>
+                    </tr>
+                    {% if article.content_language %}
+                    <tr>
+                        <th>Content Language</th>
+                        <td>{{ article.content_language }}</td>
+                    </tr>
+                    {% endif %}
+                    {% if language_markers %}
+                    <tr>
+                        <th>Language Markers</th>
+                        <td>
+                            {% for marker in language_markers %}
+                            <span style="display:inline-block; padding:2px 6px; margin:2px; background:#e74c3c20; border:1px solid #e74c3c40; border-radius:3px; font-size:0.85em; color:#e74c3c;">
+                                {{ marker }}
+                            </span>
+                            {% endfor %}
+                        </td>
+                    </tr>
+                    {% endif %}
+                </table>
+            </div>
+            {% endif %}
+
+            <!-- English Summary (for non-English articles) -->
+            {% if article.english_summary and article.language != 'en' %}
+            <div class="card">
+                <h2>English Translation Summary</h2>
+                <p style="color:#a8b2d1; line-height:1.6;">{{ article.english_summary }}</p>
+            </div>
+            {% endif %}
+
+            <!-- Full Claude Analysis -->
+            {% if article.full_analysis %}
+            <div class="card">
+                <h2>Full Intelligence Analysis</h2>
+                <div style="color:#a8b2d1; line-height:1.7; white-space:pre-wrap; font-size:0.9em;">{{ article.full_analysis }}</div>
+            </div>
+            {% endif %}
+
+            <!-- Article Content Preview -->
+            {% if article.content %}
+            <div class="card">
+                <h2>Article Content</h2>
+                <div style="color:#8892b0; line-height:1.6; font-size:0.9em; max-height:400px; overflow-y:auto;">
+                    {{ article.content[:3000] }}{% if article.content|length > 3000 %}
+                    <span style="color:#64ffda;">... [truncated — {{ article.content|length }} chars total]</span>
+                    {% endif %}
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- Related Narratives -->
+            {% if related %}
+            <div class="card">
+                <h2>Related Articles in "{{ domain_labels.get(article.primary_category, article.primary_category) }}" ({{ related|length }})</h2>
+                {% for rel in related %}
+                <div class="event-card" onclick="window.location='/narrative/{{ rel.id }}'">
+                    <div style="display:flex; align-items:center; gap:8px; margin-bottom:4px;">
+                        <span class="article-threat threat-{{ rel.threat_level or 1 }}">{{ rel.threat_level or '?' }}</span>
+                        <span style="color:#8892b0; font-size:0.85em;">{{ (rel.published_date or '')[:10] }}</span>
+                        <span style="color:#8892b0; font-size:0.85em;">{{ rel.source_name }}</span>
+                        {% if rel.wedge_narrative_detected %}
+                        <span style="color:#e67e22;" title="Wedge narrative">&#9878;</span>
+                        {% endif %}
+                    </div>
+                    <div style="color:#ccd6f6;">{{ rel.title }}</div>
+                    {% if rel.summary %}
+                    <div style="color:#a8b2d1; font-size:0.85em; margin-top:4px;">{{ rel.summary[:200] }}{% if rel.summary|length > 200 %}...{% endif %}</div>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- Right column: Sidebar -->
+        <div class="event-detail-sidebar">
+            <!-- Threat Assessment -->
+            <div class="card">
+                <h2>Threat Assessment</h2>
+                <div style="text-align:center; margin:15px 0;">
+                    <div class="article-threat threat-{{ article.threat_level or 1 }}" style="width:64px; height:64px; font-size:1.8em; margin:0 auto;">
+                        {{ article.threat_level or '?' }}
+                    </div>
+                    <div style="color:#8892b0; font-size:0.85em; margin-top:8px;">
+                        {% if article.threat_level == 5 %}CRITICAL — Immediate attention required
+                        {% elif article.threat_level == 4 %}HIGH — Significant gray zone indicator
+                        {% elif article.threat_level == 3 %}MODERATE — Notable activity
+                        {% elif article.threat_level == 2 %}LOW — Background monitoring
+                        {% elif article.threat_level == 1 %}MINIMAL — Routine
+                        {% else %}Unrated{% endif %}
+                    </div>
+                </div>
+
+                {% if article.confidence_score %}
+                <div class="correlation-gauges" style="margin-top:15px;">
+                    <div class="correlation-gauge">
+                        <div class="gauge-label">Confidence</div>
+                        <div class="gauge-bar">
+                            <div class="gauge-fill" style="width:{{ (article.confidence_score or 0) * 100 }}%; background:#64ffda;"></div>
+                        </div>
+                        <div class="gauge-value">{{ '%.0f' % ((article.confidence_score or 0) * 100) }}%</div>
+                    </div>
+                    {% if article.coordination_score %}
+                    <div class="correlation-gauge">
+                        <div class="gauge-label">Coordination</div>
+                        <div class="gauge-bar">
+                            <div class="gauge-fill" style="width:{{ (article.coordination_score or 0) * 100 }}%; background:#f1c40f;"></div>
+                        </div>
+                        <div class="gauge-value">{{ '%.2f' % (article.coordination_score or 0) }}</div>
+                    </div>
+                    {% endif %}
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- Key Figures -->
+            {% if key_figures %}
+            <div class="card">
+                <h2>Key Figures Mentioned</h2>
+                {% for figure in key_figures %}
+                <div style="padding:6px 0; border-bottom:1px solid #0f3460;">
+                    <span style="color:#ccd6f6;">{{ figure }}</span>
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            <!-- Entities -->
+            {% if entities %}
+            <div class="card">
+                <h2>Entities Mentioned</h2>
+                {% if entities is mapping %}
+                    {% for entity_type, entity_list in entities.items() %}
+                    <div style="margin-bottom:8px;">
+                        <span style="color:#64ffda; font-size:0.8em; text-transform:uppercase;">{{ entity_type }}</span>
+                        {% if entity_list is iterable and entity_list is not string %}
+                            {% for e in entity_list %}
+                            <div style="color:#ccd6f6; padding:2px 0; font-size:0.9em;">{{ e }}</div>
+                            {% endfor %}
+                        {% else %}
+                            <div style="color:#ccd6f6; padding:2px 0; font-size:0.9em;">{{ entity_list }}</div>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+                {% elif entities is iterable and entities is not string %}
+                    {% for entity in entities %}
+                    <div style="padding:4px 0; border-bottom:1px solid #0f3460; color:#ccd6f6; font-size:0.9em;">
+                        {% if entity is mapping %}
+                            <span style="color:#64ffda; font-size:0.8em; text-transform:uppercase;">{{ entity.type or entity.entity_type or '' }}</span>
+                            {{ entity.name or entity.entity_name or entity }}
+                        {% else %}
+                            {{ entity }}
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <div style="color:#ccd6f6; font-size:0.9em;">{{ entities }}</div>
+                {% endif %}
+            </div>
+            {% endif %}
+
+            <!-- Source Info -->
+            <div class="card">
+                <h2>Source Information</h2>
+                <table class="detail-table" style="font-size:0.85em;">
+                    <tr><th>Source</th><td>{{ article.source_name }}</td></tr>
+                    <tr><th>Type</th><td>{{ article.source_type }}</td></tr>
+                    <tr><th>Language</th><td>{{ article.language or 'en' }}</td></tr>
+                    <tr><th>Published</th><td>{{ article.published_date or 'Unknown' }}</td></tr>
+                    <tr><th>Collected</th><td>{{ article.collected_date or 'Unknown' }}</td></tr>
+                </table>
+            </div>
+        </div>
+    </div>
+{% endblock %}

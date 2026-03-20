@@ -1,0 +1,1027 @@
+# RSS Feed Sources Configuration
+# Add or remove sources as needed
+
+rss_feeds:
+  # UK Mainstream News
+  - name: "BBC News UK"
+    url: "http://feeds.bbci.co.uk/news/uk/rss.xml"
+    category: "mainstream"
+    reliability: "high"
+    lean: "center"
+    active: true
+
+  - name: "BBC News World"
+    url: "http://feeds.bbci.co.uk/news/world/rss.xml"
+    category: "mainstream"
+    reliability: "high"
+    lean: "center"
+    active: true
+
+  - name: "The Guardian UK"
+    url: "https://www.theguardian.com/uk-news/rss"
+    category: "mainstream"
+    reliability: "high"
+    lean: "center-left"
+    active: true
+
+  - name: "The Guardian World"
+    url: "https://www.theguardian.com/world/rss"
+    category: "mainstream"
+    reliability: "high"
+    lean: "center-left"
+    active: true
+
+  - name: "Telegraph News"
+    url: "https://www.telegraph.co.uk/news/rss.xml"
+    category: "mainstream"
+    reliability: "high"
+    lean: "center-right"
+    active: true
+
+  - name: "Sky News UK"
+    url: "https://feeds.skynews.com/feeds/rss/uk.xml"
+    category: "mainstream"
+    reliability: "high"
+    lean: "center"
+    active: true
+
+  - name: "The Independent UK"
+    url: "https://www.independent.co.uk/news/uk/rss"
+    category: "mainstream"
+    reliability: "medium-high"
+    lean: "center-left"
+    active: true
+
+  - name: "Reuters World"
+    url: "https://www.reutersagency.com/feed/?taxonomy=best-sectors&post_type=best"
+    category: "wire"
+    reliability: "high"
+    lean: "center"
+    active: true
+
+  # Defense & Security Focused
+  - name: "UK Defence Journal"
+    url: "https://ukdefencejournal.org.uk/feed/"
+    category: "defense"
+    reliability: "medium-high"
+    lean: "center"
+    active: true
+
+  - name: "Naval News"
+    url: "https://www.navalnews.com/feed/"
+    category: "defense"
+    reliability: "medium-high"
+    lean: "center"
+    active: true
+
+  # Government
+  - name: "Gov.uk News"
+    url: "https://www.gov.uk/search/news-and-communications.atom"
+    category: "government"
+    reliability: "official"
+    lean: "n/a"
+    active: true
+
+  # ===========================================
+  # FRANCE
+  # ===========================================
+  # English-language French sources
+  - name: "France 24 English"
+    url: "https://www.france24.com/en/rss"
+    category: "mainstream"
+    country: "France"
+    language: "en"
+    reliability: "high"
+    lean: "center"
+    active: true
+
+  - name: "France 24 Europe"
+    url: "https://www.france24.com/en/europe/rss"
+    category: "mainstream"
+    country: "France"
+    language: "en"
+    reliability: "high"
+    lean: "center"
+    active: true
+
+  - name: "RFI English"
+    url: "https://www.rfi.fr/en/rss"
+    category: "mainstream"
+    country: "France"
+    language: "en"
+    reliability: "high"
+    lean: "center"
+    notes: "Radio France Internationale"
+    active: true
+
+  # French-language sources (Claude will translate during analysis)
+  - name: "Le Monde"
+    url: "https://www.lemonde.fr/rss/une.xml"
+    category: "mainstream"
+    country: "France"
+    language: "fr"
+    reliability: "high"
+    lean: "center-left"
+    notes: "Leading French newspaper - requires translation"
+    active: true
+
+  - name: "Le Monde International"
+    url: "https://www.lemonde.fr/international/rss_full.xml"
+    category: "mainstream"
+    country: "France"
+    language: "fr"
+    reliability: "high"
+    lean: "center-left"
+    active: true
+
+  - name: "Le Figaro"
+    url: "https://www.lefigaro.fr/rss/figaro_actualites.xml"
+    category: "mainstream"
+    country: "France"
+    language: "fr"
+    reliability: "high"
+    lean: "center-right"
+    notes: "Major conservative French newspaper"
+    active: true
+
+  - name: "Libération"
+    url: "https://www.liberation.fr/arc/outboundfeeds/rss/?outputType=xml"
+    category: "mainstream"
+    country: "France"
+    language: "fr"
+    reliability: "medium-high"
+    lean: "left"
+    active: true
+
+  - name: "AFP French"
+    url: "https://www.afp.com/fr/actus/afp_actualite/all/rss.xml"
+    category: "wire"
+    country: "France"
+    language: "fr"
+    reliability: "high"
+    lean: "center"
+    notes: "Agence France-Presse wire service"
+    active: true
+
+  # ===========================================
+  # GERMANY
+  # ===========================================
+  # English-language German sources
+  - name: "Deutsche Welle English"
+    url: "https://rss.dw.com/rdf/rss-en-all"
+    category: "mainstream"
+    country: "Germany"
+    language: "en"
+    reliability: "high"
+    lean: "center"
+    notes: "German international broadcaster"
+    active: true
+
+  - name: "Deutsche Welle Europe"
+    url: "https://rss.dw.com/rdf/rss-en-eu"
+    category: "mainstream"
+    country: "Germany"
+    language: "en"
+    reliability: "high"
+    lean: "center"
+    active: true
+
+  - name: "Der Spiegel International"
+    url: "https://www.spiegel.de/international/index.rss"
+    category: "mainstream"
+    country: "Germany"
+    language: "en"
+    reliability: "high"
+    lean: "center-left"
+    notes: "English version of major German news magazine"
+    active: true
+
+  # German-language sources (Claude will translate during analysis)
+  - name: "Der Spiegel"
+    url: "https://www.spiegel.de/schlagzeilen/index.rss"
+    category: "mainstream"
+    country: "Germany"
+    language: "de"
+    reliability: "high"
+    lean: "center-left"
+    notes: "Major German news magazine"
+    active: true
+
+  - name: "Tagesschau"
+    url: "https://www.tagesschau.de/xml/rss2/"
+    category: "mainstream"
+    country: "Germany"
+    language: "de"
+    reliability: "high"
+    lean: "center"
+    notes: "ARD public broadcaster news"
+    active: true
+
+  - name: "FAZ Politik"
+    url: "https://www.faz.net/rss/aktuell/politik/"
+    category: "mainstream"
+    country: "Germany"
+    language: "de"
+    reliability: "high"
+    lean: "center-right"
+    notes: "Frankfurter Allgemeine Zeitung - politics"
+    active: true
+
+  - name: "Süddeutsche Zeitung"
+    url: "https://rss.sueddeutsche.de/rss/Topthemen"
+    category: "mainstream"
+    country: "Germany"
+    language: "de"
+    reliability: "high"
+    lean: "center-left"
+    notes: "Major Munich-based newspaper"
+    active: true
+
+  - name: "Die Zeit"
+    url: "https://newsfeed.zeit.de/index"
+    category: "mainstream"
+    country: "Germany"
+    language: "de"
+    reliability: "high"
+    lean: "center-left"
+    notes: "Major weekly newspaper"
+    active: true
+
+  - name: "ZDF Heute"
+    url: "https://www.zdf.de/rss/zdf/nachrichten"
+    category: "mainstream"
+    country: "Germany"
+    language: "de"
+    reliability: "high"
+    lean: "center"
+    notes: "ZDF public broadcaster"
+    active: true
+
+  # ===========================================
+  # POLAND
+  # ===========================================
+  # English-language Polish sources
+  - name: "Notes from Poland"
+    url: "https://notesfrompoland.com/feed/"
+    category: "mainstream"
+    country: "Poland"
+    language: "en"
+    reliability: "medium-high"
+    lean: "center"
+    notes: "English-language Polish news and analysis"
+    active: true
+
+  - name: "The First News"
+    url: "https://www.thefirstnews.com/rss"
+    category: "mainstream"
+    country: "Poland"
+    language: "en"
+    reliability: "medium-high"
+    lean: "center"
+    notes: "Polish news in English"
+    active: true
+
+  - name: "Poland In English"
+    url: "https://polandin.com/rss"
+    category: "mainstream"
+    country: "Poland"
+    language: "en"
+    reliability: "medium"
+    lean: "center-right"
+    notes: "PAP English service"
+    active: true
+
+  # Polish-language sources (Claude will translate during analysis)
+  - name: "Gazeta Wyborcza"
+    url: "https://wyborcza.pl/0,0.html?disableRedirects=true&rss=1"
+    category: "mainstream"
+    country: "Poland"
+    language: "pl"
+    reliability: "high"
+    lean: "center-left"
+    notes: "Major liberal Polish daily"
+    active: true
+
+  - name: "Rzeczpospolita"
+    url: "https://www.rp.pl/rss_main"
+    category: "mainstream"
+    country: "Poland"
+    language: "pl"
+    reliability: "high"
+    lean: "center-right"
+    notes: "Major conservative Polish daily"
+    active: true
+
+  - name: "Onet Wiadomości"
+    url: "https://wiadomosci.onet.pl/.feed"
+    category: "mainstream"
+    country: "Poland"
+    language: "pl"
+    reliability: "medium-high"
+    lean: "center"
+    notes: "Major Polish news portal"
+    active: true
+
+  - name: "TVN24"
+    url: "https://tvn24.pl/najnowsze.xml"
+    category: "mainstream"
+    country: "Poland"
+    language: "pl"
+    reliability: "high"
+    lean: "center-left"
+    notes: "Major Polish TV news channel"
+    active: true
+
+  - name: "Polskie Radio"
+    url: "https://www.polskieradio.pl/rss/7.xml"
+    category: "mainstream"
+    country: "Poland"
+    language: "pl"
+    reliability: "medium-high"
+    lean: "center"
+    notes: "Polish public radio"
+    active: true
+
+  - name: "PAP (Polish Press Agency)"
+    url: "https://www.pap.pl/rss.xml"
+    category: "wire"
+    country: "Poland"
+    language: "pl"
+    reliability: "high"
+    lean: "center"
+    notes: "Polish national news agency"
+    active: true
+
+  - name: "Do Rzeczy"
+    url: "https://dorzeczy.pl/feed/"
+    category: "mainstream"
+    country: "Poland"
+    language: "pl"
+    reliability: "medium"
+    lean: "right"
+    notes: "Conservative Polish weekly"
+    active: true
+
+  # ===========================================
+  # DRONE & AVIATION FOCUSED
+  # ===========================================
+  - name: "Forces News"
+    url: "https://www.forcesnews.com/feed"
+    category: "defense"
+    country: "UK"
+    language: "en"
+    reliability: "high"
+    lean: "center"
+    notes: "British Forces Broadcasting Service - military news including drone incidents"
+    active: true
+
+  - name: "The Aviationist"
+    url: "https://theaviationist.com/feed/"
+    category: "aviation"
+    language: "en"
+    reliability: "medium-high"
+    lean: "center"
+    notes: "Aviation and military aircraft news"
+    active: true
+
+  - name: "Aviation Week"
+    url: "https://aviationweek.com/rss.xml"
+    category: "aviation"
+    language: "en"
+    reliability: "high"
+    lean: "center"
+    notes: "Aerospace and defense industry news"
+    active: true
+
+  - name: "C4ISRNET"
+    url: "https://www.c4isrnet.com/arc/outboundfeeds/rss/?outputType=xml"
+    category: "defense"
+    language: "en"
+    reliability: "high"
+    lean: "center"
+    notes: "Military technology, including drones and counter-UAS"
+    active: true
+
+  - name: "Defence Connect"
+    url: "https://www.defenceconnect.com.au/rss.xml"
+    category: "defense"
+    country: "Australia"
+    language: "en"
+    reliability: "medium-high"
+    lean: "center"
+    notes: "Defense news including UAV/drone coverage"
+    active: true
+
+  - name: "Simple Flying"
+    url: "https://simpleflying.com/feed/"
+    category: "aviation"
+    language: "en"
+    reliability: "medium-high"
+    lean: "center"
+    notes: "Aviation news including airport drone incidents"
+    active: true
+
+  # ===========================================
+  # MARITIME & SHADOW FLEET
+  # ===========================================
+  - name: "gCaptain"
+    url: "https://gcaptain.com/feed/"
+    category: "maritime"
+    language: "en"
+    reliability: "medium-high"
+    lean: "center"
+    notes: "Maritime industry news - sanctions, vessel incidents"
+    active: true
+
+  - name: "Splash247"
+    url: "https://splash247.com/feed/"
+    category: "maritime"
+    language: "en"
+    reliability: "medium-high"
+    lean: "center"
+    notes: "Shipping and maritime news"
+    active: true
+
+  - name: "The Maritime Executive"
+    url: "https://maritime-executive.com/feed"
+    category: "maritime"
+    language: "en"
+    reliability: "medium-high"
+    lean: "center"
+    notes: "Maritime industry news and analysis"
+    active: true
+
+  - name: "High North News"
+    url: "https://www.highnorthnews.com/en/rss.xml"
+    category: "maritime"
+    language: "en"
+    reliability: "medium-high"
+    lean: "center"
+    notes: "Arctic maritime and northern region news"
+    active: true
+
+  - name: "Safety4Sea"
+    url: "https://safety4sea.com/feed/"
+    category: "maritime"
+    language: "en"
+    reliability: "medium-high"
+    lean: "center"
+    notes: "Maritime safety and port state control"
+    active: true
+
+  - name: "FleetMon News"
+    url: "https://www.fleetmon.com/maritime-news/rss/"
+    category: "maritime"
+    language: "en"
+    reliability: "medium"
+    lean: "center"
+    notes: "Vessel tracking and maritime incident news"
+    active: true
+
+  - name: "Hellenic Shipping News"
+    url: "https://www.hellenicshippingnews.com/feed/"
+    category: "maritime"
+    language: "en"
+    reliability: "medium"
+    lean: "center"
+    notes: "Shipping industry news"
+    active: true
+
+  # ===========================================
+  # DIPLOMATIC & THINK TANKS
+  # ===========================================
+  - name: "UK FCDO"
+    url: "https://www.gov.uk/government/organisations/foreign-commonwealth-development-office.atom"
+    category: "government"
+    country: "UK"
+    language: "en"
+    reliability: "official"
+    lean: "n/a"
+    notes: "UK Foreign Office official statements"
+    active: true
+
+  - name: "International Crisis Group"
+    url: "https://www.crisisgroup.org/rss.xml"
+    category: "think_tank"
+    language: "en"
+    reliability: "high"
+    lean: "center"
+    notes: "Conflict analysis and diplomatic context"
+    active: true
+
+  - name: "Chatham House"
+    url: "https://www.chathamhouse.org/rss"
+    category: "think_tank"
+    language: "en"
+    reliability: "high"
+    lean: "center"
+    notes: "International affairs analysis"
+    active: true
+
+  - name: "RUSI"
+    url: "https://rusi.org/rss.xml"
+    category: "think_tank"
+    language: "en"
+    reliability: "high"
+    lean: "center"
+    notes: "Security and defense research"
+    active: true
+
+# Telegram channels to monitor
+# IMPORTANT: Research channels before adding - the landscape changes rapidly
+# Use the discover_channels_sync() function to find relevant channels
+#
+# Categories:
+#   - osint: Open source intelligence accounts
+#   - defense: Military/defense focused
+#   - news: News aggregation
+#   - political: Political commentary
+#   - adversary: Pro-Russian or adversary-aligned (for tracking counter-narratives)
+#   - government: Official government channels
+
+telegram_channels:
+  # OSINT & Analysis
+  - username: "ukraine_watch"
+    name: "Ukraine Watch"
+    category: "osint"
+    notes: "English-language Ukraine conflict updates"
+    active: true
+
+  - username: "wartranslated"
+    name: "War Translated"
+    category: "osint"
+    notes: "Translations of Russian/Ukrainian sources"
+    active: true
+
+  # Defense & Security
+  - username: "ukikistandart"
+    name: "UKI Standart"
+    category: "osint"
+    notes: "Satellite imagery analysis"
+    active: true
+
+  # European News
+  - username: "euroaboratory"
+    name: "Euro Aboratory"
+    category: "news"
+    notes: "European policy analysis"
+    active: false  # Set to true after verifying
+
+  # Pro-Russian/Adversary Narratives (MONITOR ONLY - for counter-narrative awareness)
+  # NOTE: These help you understand what narratives are being pushed
+  # Add channels as you identify them through research
+  # - username: "example_ru_channel"
+  #   name: "Example Russian Channel"
+  #   category: "adversary"
+  #   notes: "Track for narrative analysis, not endorsement"
+  #   active: false
+
+  # Add more channels as you discover them
+  # Use: python -c "from collectors.telegram_collector import discover_channels_sync; print(discover_channels_sync(['UK politics', 'NATO']))"
+
+# ===========================================
+# GRAY ZONE OPERATIONS KEYWORD TAXONOMY
+# ===========================================
+# Keywords organized by the 11 operational domains
+# These enable detection of hybrid warfare indicators
+
+gray_zone_keywords:
+
+  # DOMAIN 1: PHYSICAL ISR & PRESENCE OPERATIONS
+  physical_isr:
+    - "drone sighting"
+    - "drone sightings"
+    - "unidentified drone"
+    - "UAV"
+    - "UAS"
+    - "airspace violation"
+    - "no-fly zone"
+    - "suspicious aircraft"
+    - "unidentified aircraft"
+    - "military base drone"
+    - "power station drone"
+    - "airport drone"
+    - "reconnaissance"
+    - "surveillance flight"
+    - "loitering munition"
+    - "persistent surveillance"
+    - "RAF Lakenheath"
+    - "RAF Mildenhall"
+    - "RAF Marham"
+    - "Faslane"
+    - "Sellafield drone"
+    - "cable landing"
+    - "Bude"
+    - "Porthcurno"
+    - "mapping infrastructure"
+    - "photographing facilities"
+
+  # DOMAIN 2: MARITIME SHADOW SYSTEMS
+  maritime_shadow:
+    - "shadow fleet"
+    - "dark fleet"
+    - "ghost fleet"
+    - "AIS off"
+    - "AIS gap"
+    - "transponder off"
+    - "transponder dark"
+    - "ship-to-ship transfer"
+    - "STS transfer"
+    - "sanctions evasion"
+    - "sanctions busting"
+    - "flag hopping"
+    - "flag of convenience"
+    - "Russian tanker"
+    - "oil smuggling"
+    - "maritime sanctions"
+    - "P&I club"
+    - "insurance gap"
+    - "suspicious vessel"
+    - "suspicious anchoring"
+    - "undersea cable"
+    - "subsea cable"
+    - "cable damage"
+    - "anchor dragging"
+    - "Nord Stream"
+    - "Balticconnector"
+    - "pipeline incident"
+
+  # DOMAIN 3: CYBER OPERATIONS
+  cyber_ops:
+    - "cyber attack"
+    - "cyberattack"
+    - "hack"
+    - "hacked"
+    - "breach"
+    - "data breach"
+    - "ransomware"
+    - "phishing"
+    - "spear phishing"
+    - "credential harvesting"
+    - "credential theft"
+    - "APT"
+    - "APT28"
+    - "APT29"
+    - "Fancy Bear"
+    - "Cozy Bear"
+    - "Sandworm"
+    - "GRU"
+    - "FSB cyber"
+    - "state-sponsored"
+    - "nation-state"
+    - "critical infrastructure attack"
+    - "SCADA"
+    - "ICS"
+    - "industrial control"
+    - "municipal systems"
+    - "local government hack"
+    - "council cyber"
+    - "NHS cyber"
+    - "hospital ransomware"
+    - "energy sector cyber"
+    - "grid attack"
+    - "pre-positioning"
+    - "persistent access"
+    - "reconnaissance scanning"
+    - "probing"
+    - "intrusion attempt"
+    - "failed attack"
+    - "NCSC"
+    - "CISA advisory"
+
+  # DOMAIN 4: INFORMATION & ACTIVE MEASURES
+  info_active_measures:
+    - "disinformation"
+    - "misinformation"
+    - "fake news"
+    - "information warfare"
+    - "information operation"
+    - "influence operation"
+    - "active measures"
+    - "coordinated inauthentic"
+    - "troll farm"
+    - "bot network"
+    - "astroturf"
+    - "manufactured consensus"
+    - "amplification"
+    - "narrative"
+    - "talking points"
+    - "nobody knows"
+    - "unclear what happened"
+    - "conflicting reports"
+    - "experts disagree"
+    - "some say"
+    - "questions remain"
+    - "incompetent"
+    - "incompetence"
+    - "bungled"
+    - "mishandled"
+    - "failure"
+    - "fiasco"
+    - "chaos"
+    - "shambles"
+    - "cover-up"
+    - "what are they hiding"
+    - "RT"
+    - "Russia Today"
+    - "Sputnik"
+    - "state media"
+
+  # DOMAIN 5: DIPLOMATIC & LEGAL PRESSURE
+  diplomatic_legal_pressure:
+    - "lawfare"
+    - "strategic litigation"
+    - "SLAPP"
+    - "legal action"
+    - "court challenge"
+    - "judicial review"
+    - "international court"
+    - "ICJ"
+    - "ECHR"
+    - "treaty violation"
+    - "treaty interpretation"
+    - "procedural delay"
+    - "veto"
+    - "blocking"
+    - "obstructing"
+    - "expelled diplomat"
+    - "persona non grata"
+    - "diplomatic incident"
+    - "ambassador summoned"
+    - "diplomatic row"
+    - "sanctions"
+    - "counter-sanctions"
+    - "reciprocal measures"
+    - "selective enforcement"
+    - "norm violation"
+    - "international law"
+    - "sovereignty"
+    - "non-interference"
+    - "internal affairs"
+
+  # DOMAIN 6: ECONOMIC & INDUSTRIAL PRESSURE
+  economic_industrial_pressure:
+    - "supply chain"
+    - "supply disruption"
+    - "supply shortage"
+    - "critical minerals"
+    - "rare earth"
+    - "rare earths"
+    - "lithium"
+    - "cobalt"
+    - "semiconductor"
+    - "chip shortage"
+    - "port delay"
+    - "port congestion"
+    - "shipping delay"
+    - "logistics disruption"
+    - "regulatory delay"
+    - "customs delay"
+    - "labor dispute port"
+    - "dock strike"
+    - "port strike"
+    - "insurance pressure"
+    - "reinsurance"
+    - "shipping finance"
+    - "trade friction"
+    - "tariff"
+    - "tariffs"
+    - "trade war"
+    - "economic coercion"
+    - "strategic dependency"
+    - "chokepoint"
+    - "bottleneck"
+
+  # DOMAIN 7: ENERGY & ENVIRONMENTAL LEVERAGE
+  energy_environmental:
+    - "grid instability"
+    - "blackout"
+    - "power outage"
+    - "energy crisis"
+    - "energy security"
+    - "energy independence"
+    - "gas prices"
+    - "electricity prices"
+    - "energy costs"
+    - "interconnector"
+    - "pipeline"
+    - "LNG"
+    - "gas storage"
+    - "renewable intermittency"
+    - "wind power reliability"
+    - "solar reliability"
+    - "baseload"
+    - "green vs security"
+    - "net zero"
+    - "climate vs defense"
+    - "environmental protest"
+    - "climate protest"
+    - "Just Stop Oil"
+    - "Extinction Rebellion"
+    - "infrastructure blockade"
+    - "maintenance outage"
+    - "unplanned outage"
+    - "suspicious timing"
+    - "Hinkley"
+    - "Sizewell"
+    - "nuclear delay"
+
+  # DOMAIN 8: SOCIAL & CIVIC STRESS TESTING
+  social_civic_stress:
+    - "protest"
+    - "protests"
+    - "demonstration"
+    - "riot"
+    - "riots"
+    - "unrest"
+    - "civil unrest"
+    - "disorder"
+    - "migration"
+    - "migrants"
+    - "immigration"
+    - "asylum"
+    - "refugees"
+    - "small boats"
+    - "Channel crossing"
+    - "border crisis"
+    - "migrant crisis"
+    - "strike"
+    - "industrial action"
+    - "walkout"
+    - "labor dispute"
+    - "infrastructure strike"
+    - "transport strike"
+    - "polarization"
+    - "division"
+    - "divided"
+    - "urban rural"
+    - "elite"
+    - "elites"
+    - "establishment"
+    - "out of touch"
+    - "ordinary people"
+    - "working class"
+    - "cost of living"
+    - "inequality"
+    - "grievance"
+    - "resentment"
+    - "anger"
+    - "frustration"
+    - "unclear funding"
+    - "who is behind"
+    - "outside agitators"
+
+  # DOMAIN 9: LEGAL-NORMATIVE EROSION
+  legal_normative_erosion:
+    - "Five Eyes"
+    - "intelligence sharing"
+    - "surveillance"
+    - "mass surveillance"
+    - "GCHQ"
+    - "NSA"
+    - "Investigatory Powers"
+    - "snoopers charter"
+    - "privacy"
+    - "civil liberties"
+    - "human rights"
+    - "authoritarian"
+    - "police state"
+    - "surveillance state"
+    - "Orwellian"
+    - "overreach"
+    - "government overreach"
+    - "security vs freedom"
+    - "security theater"
+    - "chilling effect"
+    - "self-censorship"
+    - "journalist targeted"
+    - "whistleblower"
+    - "leak"
+    - "leaked"
+    - "exposed"
+    - "revealed"
+    - "secret program"
+    - "lawful but"
+    - "technically legal"
+    - "within the law but"
+
+  # DOMAIN 10: PRIVATE SECTOR COERCION & CAPTURE
+  private_sector_coercion:
+    - "acquisition"
+    - "takeover"
+    - "foreign investment"
+    - "national security review"
+    - "CFIUS"
+    - "foreign ownership"
+    - "strategic asset"
+    - "critical infrastructure ownership"
+    - "port ownership"
+    - "satellite provider"
+    - "telecom"
+    - "5G"
+    - "Huawei"
+    - "supply chain security"
+    - "vendor risk"
+    - "third country"
+    - "regulatory pressure"
+    - "compliance burden"
+    - "talent drain"
+    - "brain drain"
+    - "poaching"
+    - "recruiting"
+    - "cleared personnel"
+    - "security clearance"
+    - "insider threat"
+    - "economic espionage"
+    - "technology transfer"
+    - "IP theft"
+    - "forced technology"
+
+  # DOMAIN 11: COGNITIVE CONDITIONING & FATIGUE
+  cognitive_conditioning:
+    - "new normal"
+    - "get used to"
+    - "nothing new"
+    - "happens all the time"
+    - "overreaction"
+    - "overblown"
+    - "hysteria"
+    - "panic"
+    - "scaremongering"
+    - "fear mongering"
+    - "conspiracy theory"
+    - "conspiracy theories"
+    - "paranoid"
+    - "paranoia"
+    - "tinfoil"
+    - "nothing can be done"
+    - "too powerful"
+    - "inevitable"
+    - "accept"
+    - "adapt"
+    - "live with"
+    - "move on"
+    - "fatigue"
+    - "exhaustion"
+    - "apathy"
+    - "tuned out"
+    - "who cares"
+    - "does it matter"
+    - "both sides"
+    - "all the same"
+    - "no point"
+    - "hopeless"
+    - "helpless"
+    - "outrage fatigue"
+    - "crisis fatigue"
+
+  # SUPPORTING: Ukraine conflict (retained for continuity)
+  ukraine_conflict:
+    - "Ukraine"
+    - "Ukrainian"
+    - "Kyiv"
+    - "Zelensky"
+    - "Zelenskyy"
+    - "Ukraine aid"
+    - "Ukraine fatigue"
+    - "Ukraine support"
+    - "Crimea"
+    - "Donbas"
+    - "Russia-Ukraine"
+
+  # SUPPORTING: Alliance dynamics
+  alliance_dynamics:
+    - "NATO"
+    - "NATO unity"
+    - "NATO divided"
+    - "Article 5"
+    - "burden sharing"
+    - "2% GDP"
+    - "European defense"
+    - "transatlantic"
+    - "US Europe"
+    - "ally"
+    - "allies"
+    - "alliance"
+    - "partner"
+    - "partners"
+    - "unreliable"
+    - "abandoning"
+    - "commitment"
+
+  # KEY FIGURES - track coverage and framing
+  key_figures:
+    - "Keir Starmer"
+    - "Starmer"
+    - "Nigel Farage"
+    - "Farage"
+    - "Ursula von der Leyen"
+    - "von der Leyen"
+    - "Mark Carney"
+    - "Carney"
+    - "Trump"
+    - "Putin"
+    - "Zelensky"
+    - "Macron"
+    - "Scholz"
+    - "Tusk"

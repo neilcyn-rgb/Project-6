@@ -1,0 +1,21 @@
+<h2>Executive Summary</h2>
+<div class="stat-grid">
+    <div class="stat-box">
+        <div class="stat-value">{{ total_articles }}</div>
+        <div class="stat-label">Articles Analyzed</div>
+    </div>
+    <div class="stat-box">
+        <div class="stat-value">{{ active_domains }}</div>
+        <div class="stat-label">Active Domains</div>
+    </div>
+    <div class="stat-box">
+        <div class="stat-value">{{ total_events }}</div>
+        <div class="stat-label">Phase Zero Events</div>
+    </div>
+    <div class="stat-box">
+        <div class="stat-value">
+            <span class="threat-badge" style="background-color: {{ threat_color }}; font-size: 0.6em;">{{ threat_level }}</span>
+        </div>
+        <div class="stat-label">Threat Level</div>
+    </div>
+</div>
