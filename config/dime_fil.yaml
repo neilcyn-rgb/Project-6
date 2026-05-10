@@ -1,0 +1,98 @@
+# DIME-FIL element definitions and rule-based assignment.
+#
+# DIME-FIL extends the classic DIME framework (Diplomatic, Informational,
+# Military, Economic) with Financial, Intelligence, and Law-enforcement
+# elements. Each event can carry MULTIPLE DIME-FIL tags — a press event
+# around a Taiwan-strait FONOP is simultaneously D + I + M.
+#
+# Rules below are conservative — an element is added only when there is a
+# strong signal in the event's subcategory, actor type, or curated keyword
+# triggers. Fail-quiet over fail-loud; over-tagging is the failure mode.
+#
+# Rules are additive: every rule whose conditions match contributes its
+# elements to the event's dime_fil set.
+
+elements:
+  DIPLOMATIC:
+    code: "D"
+    display_name: "Diplomatic"
+  INFORMATION:
+    code: "I"
+    display_name: "Information"
+  MILITARY:
+    code: "M"
+    display_name: "Military"
+  ECONOMIC:
+    code: "E"
+    display_name: "Economic"
+  FINANCIAL:
+    code: "F"
+    display_name: "Financial"
+  INTELLIGENCE:
+    code: "Int"
+    display_name: "Intelligence"
+  LAW_ENFORCEMENT:
+    code: "LE"
+    display_name: "Law enforcement"
+
+# Subcategory → default DIME-FIL elements. The rule engine emits these
+# whenever an event's subcategory matches.
+by_subcategory:
+  EXERCISE_BILATERAL:        [MILITARY, DIPLOMATIC]
+  EXERCISE_MULTILATERAL:     [MILITARY, DIPLOMATIC]
+  FONOP:                     [MILITARY, INFORMATION, DIPLOMATIC]
+  BASING_CHANGE:             [MILITARY, DIPLOMATIC]
+  ROTATIONAL_DEPLOYMENT:     [MILITARY]
+  PORT_CALL:                 [MILITARY, DIPLOMATIC]
+  OVERFLIGHT:                [MILITARY]
+  PREPOSITIONING:            [MILITARY, ECONOMIC]
+  TRANSIT_NAVAL:             [MILITARY]
+
+  FMS_NOTIFICATION:          [MILITARY, ECONOMIC, DIPLOMATIC]
+  FMS_DELIVERY:              [MILITARY, ECONOMIC]
+  IMET_PROGRAM:              [MILITARY, DIPLOMATIC]
+  ADVISORY_MISSION:          [MILITARY, DIPLOMATIC]
+  CAPACITY_BUILDING:         [MILITARY, DIPLOMATIC, ECONOMIC]
+  WEAPONS_SALE_FOREIGN:      [MILITARY, ECONOMIC, FINANCIAL]
+  DEFENSE_AGREEMENT:         [MILITARY, DIPLOMATIC]
+  INTEL_SHARING:             [INTELLIGENCE, MILITARY, DIPLOMATIC]
+
+  ADIZ_INCURSION:            [MILITARY, INFORMATION]
+  MARITIME_MILITIA_ACTIVITY: [MILITARY, INFORMATION, LAW_ENFORCEMENT]
+  LAWFARE:                   [DIPLOMATIC, LAW_ENFORCEMENT, INFORMATION]
+  ECONOMIC_COERCION:         [ECONOMIC, FINANCIAL, DIPLOMATIC]
+  INFLUENCE_OPS:             [INFORMATION, INTELLIGENCE]
+  CYBER_OPS:                 [INTELLIGENCE, INFORMATION, MILITARY]
+  ELECTION_INTERFERENCE:     [INFORMATION, INTELLIGENCE]
+  DISINFORMATION_CAMPAIGN:   [INFORMATION]
+  TRADE_SANCTIONS:           [ECONOMIC, FINANCIAL, LAW_ENFORCEMENT, DIPLOMATIC]
+  GREY_HULL_SHADOWING:       [MILITARY, INFORMATION]
+
+  KLE:                       [DIPLOMATIC]
+  STATE_VISIT:               [DIPLOMATIC, INFORMATION]
+  DEFENSE_MINISTERIAL:       [DIPLOMATIC, MILITARY]
+  TREATY_SIGNING:            [DIPLOMATIC]
+  MOU_SIGNING:               [DIPLOMATIC]
+  HA_DR:                     [MILITARY, DIPLOMATIC]
+  MEDICAL_MISSION:           [MILITARY, DIPLOMATIC]
+  CIVIC_ACTION:              [MILITARY, DIPLOMATIC]
+  STRATEGIC_MESSAGING:       [INFORMATION, DIPLOMATIC]
+
+# Keyword triggers — additive on top of subcategory rules. Match against
+# headline + summary + translated_summary, case-insensitive substring.
+# Only add elements that the subcategory might miss; don't pile on.
+keyword_triggers:
+  - keywords: ["sanctions", "asset freeze", "designated entity", "OFAC"]
+    elements: [ECONOMIC, FINANCIAL, LAW_ENFORCEMENT]
+  - keywords: ["indictment", "charged", "extradition", "criminal complaint"]
+    elements: [LAW_ENFORCEMENT]
+  - keywords: ["disinformation", "false narrative", "propaganda outlet"]
+    elements: [INFORMATION]
+  - keywords: ["cyber attack", "ransomware", "wiper", "APT", "intrusion"]
+    elements: [INTELLIGENCE, INFORMATION]
+  - keywords: ["intelligence sharing", "ISR cooperation", "signals intelligence"]
+    elements: [INTELLIGENCE]
+  - keywords: ["financial system access", "SWIFT", "currency swap line"]
+    elements: [FINANCIAL, ECONOMIC]
+  - keywords: ["customs cooperation", "interpol", "joint policing"]
+    elements: [LAW_ENFORCEMENT]

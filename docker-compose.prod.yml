@@ -1,0 +1,49 @@
+# Production overlay. Apply with:
+#   docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d
+#
+# Adds a reverse proxy (oauth2-proxy or similar) in front of the app and
+# switches secrets from .env to mounted /run/secrets/* files. The enclave
+# deploy variant should switch PHASE_ZERO_AUTH=oidc_header so the app
+# trusts X-Forwarded-User from the upstream proxy.
+
+services:
+  app:
+    build:
+      args:
+        OFFLINE_WHEELS: "1"
+    environment:
+      PHASE_ZERO_AUTH: oidc_header
+      PHASE_ZERO_SECRETS: file
+    secrets:
+      - dvids_api_key
+      - database_password
+    ports: []  # exposed only via the reverse proxy
+    expose:
+      - "8501"
+
+  worker:
+    build:
+      args:
+        OFFLINE_WHEELS: "1"
+    environment:
+      PHASE_ZERO_SECRETS: file
+    secrets:
+      - dvids_api_key
+      - database_password
+
+  proxy:
+    image: nginxproxy/nginx-proxy:1.5
+    ports:
+      - "443:443"
+      - "80:80"
+    volumes:
+      - /var/run/docker.sock:/tmp/docker.sock:ro
+      - ./deploy/proxy/certs:/etc/nginx/certs:ro
+    depends_on:
+      - app
+
+secrets:
+  dvids_api_key:
+    file: ./deploy/secrets/dvids_api_key.txt
+  database_password:
+    file: ./deploy/secrets/database_password.txt

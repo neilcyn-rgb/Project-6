@@ -1,0 +1,294 @@
+# Curated, version-controlled seed narratives.
+#
+# Each entry is a recurring talking point or frame that recurs in
+# state-actor messaging or open-source discourse. The seed list is the
+# audit trail — it is what an analyst is willing to assert exists as a
+# narrative, distinct from data-derived clusters.
+#
+# Schema (see core/schema.py:Narrative):
+#   - narrative_id: stable UUID; never change once published
+#   - name: short label
+#   - description: 1-2 sentence summary
+#   - seed_keywords: keyword/phrase substrings (case-insensitive) that
+#     indicate the narrative is being advanced or contested
+#   - aligned_actors: ISO3 codes / known actor IDs of those who advance it
+#   - opposed_actors: those who contest it
+#   - dime_fil: which DIME-FIL elements this narrative typically operates
+#     through
+#   - theaters: GCC AORs where it shows up
+#   - source_status: SEED (this file) | DERIVED (from clustering)
+#
+# IDs below are placeholders — assign UUIDs at first DB load and persist them.
+
+narratives:
+  # ── PRC-aligned ──
+  - narrative_id: "n-prc-onechina"
+    name: "One-China principle / Taiwan as inalienable part of China"
+    description: >-
+      The position that Taiwan is a province of the PRC, that any move
+      toward formal independence is a redline, and that PRC reunification
+      with Taiwan (including by force) is a domestic matter.
+    seed_keywords: ["one-China principle", "one China", "Taiwan independence", "Taiwan question", "domestic affair", "reunification", "祖国统一"]
+    aligned_actors: ["CHN"]
+    opposed_actors: ["TWN", "USA", "JPN"]
+    dime_fil: [DIPLOMATIC, INFORMATION]
+    theaters: [INDOPACOM]
+
+  - narrative_id: "n-prc-scs-sovereignty"
+    name: "South China Sea sovereignty (nine-dash line)"
+    description: >-
+      PRC's expansive maritime claims in the South China Sea, including
+      historical-rights argument, routine assertions of sovereignty over
+      Scarborough Shoal, the Spratlys, and the Paracels.
+    seed_keywords: ["nine-dash line", "South China Sea", "Spratly", "Paracel", "Scarborough", "indisputable sovereignty", "historical rights"]
+    aligned_actors: ["CHN"]
+    opposed_actors: ["PHL", "VNM", "MYS", "USA"]
+    dime_fil: [DIPLOMATIC, MILITARY, INFORMATION]
+    theaters: [INDOPACOM]
+
+  - narrative_id: "n-prc-bri"
+    name: "Belt and Road / win-win cooperation"
+    description: >-
+      PRC-led infrastructure and connectivity initiative framed as
+      mutually beneficial development; counter-narrative casts BRI as
+      debt-trap diplomacy and sphere-of-influence building.
+    seed_keywords: ["Belt and Road", "BRI", "win-win", "common development", "connectivity", "21st century maritime silk road"]
+    aligned_actors: ["CHN"]
+    opposed_actors: []
+    dime_fil: [DIPLOMATIC, ECONOMIC, FINANCIAL]
+    theaters: [INDOPACOM, AFRICOM, EUCOM, SOUTHCOM, CENTCOM]
+
+  - narrative_id: "n-prc-us-containment"
+    name: "US containment / encirclement of China"
+    description: >-
+      Frames US alliance and presence activity in the Indo-Pacific as a
+      Cold-War-style containment strategy aimed at suppressing China's rise.
+    seed_keywords: ["containment", "encirclement", "Cold War mentality", "Asian NATO", "anti-China clique", "small yard high fence"]
+    aligned_actors: ["CHN", "RUS"]
+    opposed_actors: ["USA"]
+    dime_fil: [INFORMATION, DIPLOMATIC]
+    theaters: [INDOPACOM]
+
+  # ── Russian-aligned ──
+  - narrative_id: "n-rus-nato-encirclement"
+    name: "NATO encirclement of Russia"
+    description: >-
+      That NATO enlargement after 1991 is an existential threat to
+      Russia, that Western promises were broken, and that Russian
+      counter-action is defensive.
+    seed_keywords: ["NATO expansion", "NATO enlargement", "broken promises", "encirclement of Russia", "indivisible security", "redlines"]
+    aligned_actors: ["RUS", "BLR"]
+    opposed_actors: ["USA", "GBR", "DEU", "POL"]
+    dime_fil: [DIPLOMATIC, INFORMATION, MILITARY]
+    theaters: [EUCOM]
+
+  - narrative_id: "n-rus-special-mil-op"
+    name: "Special military operation (Ukraine)"
+    description: >-
+      Russian framing of the war in Ukraine as a limited operation to
+      protect Russian-speakers and de-Nazify Ukraine, rather than a
+      war of aggression.
+    seed_keywords: ["special military operation", "SMO", "denazification", "demilitarization", "protecting Russian-speakers", "Donbas", "liberation"]
+    aligned_actors: ["RUS"]
+    opposed_actors: ["UKR", "USA", "GBR"]
+    dime_fil: [INFORMATION, MILITARY]
+    theaters: [EUCOM]
+
+  - narrative_id: "n-rus-color-revolutions"
+    name: "Color revolutions as Western interference"
+    description: >-
+      That popular uprisings against Russia-aligned governments are
+      Western-engineered destabilization, not authentic democratic
+      movements.
+    seed_keywords: ["color revolution", "colour revolution", "Maidan", "Western-backed coup", "regime change operation", "soft power subversion"]
+    aligned_actors: ["RUS", "BLR", "CHN"]
+    opposed_actors: ["USA"]
+    dime_fil: [INFORMATION, DIPLOMATIC, INTELLIGENCE]
+    theaters: [EUCOM, CENTCOM]
+
+  - narrative_id: "n-rus-russkiy-mir"
+    name: "Russkiy Mir (Russian World)"
+    description: >-
+      Civilizational claim of a transnational Russian-speaking
+      community whose protection justifies extraterritorial Russian
+      action.
+    seed_keywords: ["Russkiy mir", "Russian world", "compatriots abroad", "Russian-speaking population", "civilizational space"]
+    aligned_actors: ["RUS"]
+    opposed_actors: ["UKR", "EST", "LVA", "LTU"]
+    dime_fil: [INFORMATION, DIPLOMATIC]
+    theaters: [EUCOM]
+
+  - narrative_id: "n-rus-multipolar-world"
+    name: "Multipolar world order"
+    description: >-
+      That the unipolar US-led order is ending and a multipolar
+      world (BRICS, SCO, etc.) is the legitimate future.
+    seed_keywords: ["multipolar world", "polycentric world", "end of unipolarity", "BRICS", "SCO", "global majority"]
+    aligned_actors: ["RUS", "CHN", "IRN"]
+    opposed_actors: ["USA"]
+    dime_fil: [DIPLOMATIC, INFORMATION]
+    theaters: [GLOBAL]
+
+  # ── Iranian-aligned ──
+  - narrative_id: "n-irn-axis-of-resistance"
+    name: "Axis of Resistance"
+    description: >-
+      Iran-led informal alliance of Iran, Hezbollah, Houthis, Iraqi
+      militias, Hamas, and Syria framed as resistance to US-Israeli
+      hegemony.
+    seed_keywords: ["axis of resistance", "resistance front", "resistance axis", "muqawama"]
+    aligned_actors: ["IRN", "SYR"]
+    opposed_actors: ["USA", "ISR"]
+    dime_fil: [DIPLOMATIC, INFORMATION, MILITARY]
+    theaters: [CENTCOM]
+
+  - narrative_id: "n-irn-zionist-american"
+    name: "Zionist-American axis / Great Satan"
+    description: >-
+      Frames US and Israel as a single hegemonic project and the
+      principal source of regional instability.
+    seed_keywords: ["Zionist regime", "Zionist-American", "Great Satan", "Little Satan", "American hegemony"]
+    aligned_actors: ["IRN"]
+    opposed_actors: ["ISR", "USA"]
+    dime_fil: [INFORMATION, DIPLOMATIC]
+    theaters: [CENTCOM]
+
+  - narrative_id: "n-irn-houthi-resistance"
+    name: "Houthi resistance to maritime hegemony"
+    description: >-
+      Frames Houthi attacks on shipping in the Red Sea / Bab el-Mandeb
+      as resistance to Israeli-American maritime control rather than
+      piracy.
+    seed_keywords: ["Yemeni resistance", "naval blockade of Zionist shipping", "Bab el-Mandeb", "Red Sea sovereignty"]
+    aligned_actors: ["IRN", "YEM"]
+    opposed_actors: ["USA", "GBR", "ISR"]
+    dime_fil: [INFORMATION, MILITARY]
+    theaters: [CENTCOM, AFRICOM]
+
+  # ── DPRK ──
+  - narrative_id: "n-prk-self-reliance-juche"
+    name: "Juche / self-reliance"
+    description: >-
+      DPRK ideological frame of self-reliance and resistance to
+      external interference, used to justify nuclear/missile programs.
+    seed_keywords: ["Juche", "self-reliance", "imperialist threat", "hostile policy", "supreme leadership"]
+    aligned_actors: ["PRK"]
+    opposed_actors: ["USA", "KOR", "JPN"]
+    dime_fil: [INFORMATION, DIPLOMATIC, MILITARY]
+    theaters: [INDOPACOM]
+
+  - narrative_id: "n-prk-us-hostile-policy"
+    name: "US hostile policy as cause of tension"
+    description: >-
+      That tensions on the Korean peninsula are caused by US
+      hostile policy and joint exercises with the ROK, not DPRK
+      provocations.
+    seed_keywords: ["US hostile policy", "joint US-ROK exercises", "war games", "preemptive strike posture", "two Koreas"]
+    aligned_actors: ["PRK"]
+    opposed_actors: ["USA", "KOR"]
+    dime_fil: [INFORMATION, MILITARY]
+    theaters: [INDOPACOM]
+
+  # ── US/allied ──
+  - narrative_id: "n-usa-rules-based-order"
+    name: "Rules-based international order"
+    description: >-
+      Frames US-led system of post-WW2 institutions, alliances, and
+      norms as the legitimate global order.
+    seed_keywords: ["rules-based international order", "rules-based order", "international rules-based system", "rules-based"]
+    aligned_actors: ["USA", "GBR", "AUS", "JPN", "KOR", "DEU", "FRA"]
+    opposed_actors: ["CHN", "RUS"]
+    dime_fil: [DIPLOMATIC, INFORMATION]
+    theaters: [GLOBAL]
+
+  - narrative_id: "n-usa-foip"
+    name: "Free and Open Indo-Pacific"
+    description: >-
+      US-led framing of an Indo-Pacific defined by freedom of
+      navigation, sovereign equality, and rules-based dispute
+      resolution; the implicit counter to PRC regional ambitions.
+    seed_keywords: ["Free and Open Indo-Pacific", "FOIP", "Indo-Pacific strategy", "freedom of navigation", "sovereign equality"]
+    aligned_actors: ["USA", "JPN", "AUS", "IND", "KOR"]
+    opposed_actors: ["CHN"]
+    dime_fil: [DIPLOMATIC, MILITARY, INFORMATION]
+    theaters: [INDOPACOM]
+
+  - narrative_id: "n-usa-defending-democracy"
+    name: "Defending democracy"
+    description: >-
+      Framing of geopolitical competition as a contest between
+      democracies and authoritarian revisionist powers.
+    seed_keywords: ["democracy vs autocracy", "defending democracy", "democratic backsliding", "authoritarian aggression"]
+    aligned_actors: ["USA", "GBR", "FRA", "DEU", "AUS"]
+    opposed_actors: ["CHN", "RUS"]
+    dime_fil: [DIPLOMATIC, INFORMATION]
+    theaters: [GLOBAL]
+
+  - narrative_id: "n-usa-strengthening-alliances"
+    name: "Strengthening alliances and partnerships"
+    description: >-
+      US thematic framing of network of bilateral and minilateral
+      defense relationships (AUKUS, Quad, trilaterals) as the
+      organizing principle of US strategy.
+    seed_keywords: ["latticework", "network of partnerships", "AUKUS", "Quad", "US-Japan-ROK trilateral", "convergence of interests"]
+    aligned_actors: ["USA", "GBR", "AUS", "JPN", "KOR", "IND"]
+    opposed_actors: []
+    dime_fil: [DIPLOMATIC, MILITARY]
+    theaters: [INDOPACOM, EUCOM]
+
+  # ── Other ──
+  - narrative_id: "n-asean-centrality"
+    name: "ASEAN centrality"
+    description: >-
+      That ASEAN should be the central organizing forum for Southeast
+      Asian regional architecture and dispute resolution; non-aligned
+      framing.
+    seed_keywords: ["ASEAN centrality", "ASEAN unity", "ASEAN way", "non-alignment", "bamboo diplomacy"]
+    aligned_actors: ["IDN", "MYS", "SGP", "VNM", "PHL", "THA"]
+    opposed_actors: []
+    dime_fil: [DIPLOMATIC]
+    theaters: [INDOPACOM]
+
+  - narrative_id: "n-eu-strategic-autonomy"
+    name: "European strategic autonomy"
+    description: >-
+      EU framing of independent capacity to act in defense, energy,
+      industry, and tech — partner with but not subordinate to the US.
+    seed_keywords: ["strategic autonomy", "European sovereignty", "open strategic autonomy", "capacity to act"]
+    aligned_actors: ["FRA", "DEU"]
+    opposed_actors: []
+    dime_fil: [DIPLOMATIC, ECONOMIC, MILITARY]
+    theaters: [EUCOM]
+
+  - narrative_id: "n-global-south"
+    name: "Global South solidarity / non-alignment"
+    description: >-
+      Framing of common interests across developing-world states in
+      resisting alignment with either US or China-Russia bloc.
+    seed_keywords: ["Global South", "non-aligned movement", "global majority", "G77", "Bandung", "South-South cooperation"]
+    aligned_actors: ["IND", "ZAF", "BRA", "IDN"]
+    opposed_actors: []
+    dime_fil: [DIPLOMATIC, ECONOMIC]
+    theaters: [GLOBAL]
+
+  - narrative_id: "n-china-civilization-modernization"
+    name: "Chinese-style modernization / civilizational uniqueness"
+    description: >-
+      PRC framing of its development model as a civilizationally
+      distinct alternative to Western liberal modernization.
+    seed_keywords: ["Chinese-style modernization", "Chinese path", "common prosperity", "people-centered", "whole-process democracy"]
+    aligned_actors: ["CHN"]
+    opposed_actors: []
+    dime_fil: [INFORMATION, DIPLOMATIC]
+    theaters: [INDOPACOM, GLOBAL]
+
+  - narrative_id: "n-indopac-china-threat"
+    name: "PRC as primary security challenge"
+    description: >-
+      US/allied framing that the PRC is the pacing challenge / primary
+      strategic competitor demanding sustained countervailing effort.
+    seed_keywords: ["pacing challenge", "primary strategic competitor", "PRC threat", "China threat", "long-term strategic competition"]
+    aligned_actors: ["USA", "AUS", "JPN"]
+    opposed_actors: ["CHN"]
+    dime_fil: [DIPLOMATIC, MILITARY, INFORMATION]
+    theaters: [INDOPACOM]

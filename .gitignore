@@ -1,0 +1,60 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+*.egg-info/
+build/
+dist/
+
+# Environments
+.venv/
+venv/
+env/
+.env
+.env.local
+.env.*.local
+
+# IDEs
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Project data — ingest captures, processed snapshots, DLQ, logs
+/data/raw/
+/data/processed/
+/data/dlq/
+/data/logs/
+
+# Air-gap wheel bundle
+/wheels/
+
+# Vendored translation models (large; downloaded by scripts/fetch_translation_models.py)
+/data/translation/*.argosmodel
+/data/translation/models/
+
+# Vendored geo assets (large; downloaded by scripts/fetch_geo_assets.py)
+/data/geo/geonames_cities500.sqlite
+/data/geo/ne_*.geojson
+/data/geo/tiles/
+
+# Streamlit
+.streamlit/secrets.toml
+
+# Deploy secrets (mounted at runtime)
+/deploy/secrets/
+
+# Docker
+*.pid

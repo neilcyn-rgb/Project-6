@@ -1,0 +1,147 @@
+# Curated, version-controlled seed campaigns.
+#
+# A Campaign bundles a coordinated set of events and narratives by a
+# single primary actor, against one or more targets, over a time window
+# and theater. SEED campaigns are analyst-asserted; auto-suggested
+# campaigns produced by ingest clustering live in the campaign_review
+# table and require analyst confirmation before being surfaced.
+#
+# Schema (see core/schema.py:Campaign).
+
+campaigns:
+  - campaign_id: "c-prc-taiwan-pressure-2024-2026"
+    name: "PRC pressure campaign on Taiwan (2024–2026)"
+    description: >-
+      Sustained PLA aerial and naval activity around Taiwan, ADIZ
+      incursions, large-scale encirclement exercises (Joint Sword
+      series), economic pressure on key Taiwanese exports, and parallel
+      diplomatic isolation pressure on Taiwan's remaining diplomatic
+      partners.
+    actor_primary: "CHN"
+    actor_targets: ["TWN"]
+    dime_fil: [MILITARY, INFORMATION, ECONOMIC, DIPLOMATIC]
+    theaters: [INDOPACOM]
+    start_estimated: "2024-01-01"
+    end_estimated: null
+    narrative_ids:
+      - "n-prc-onechina"
+      - "n-prc-us-containment"
+    confidence: 0.92
+    source_status: SEED
+
+  - campaign_id: "c-rus-ukraine-info-ops-eu"
+    name: "Russian information operations targeting EU support for Ukraine"
+    description: >-
+      Coordinated influence activity in EU member states aimed at
+      eroding political will to sustain military and financial aid to
+      Ukraine, exploiting domestic political fault lines, energy
+      anxieties, and historical NATO-skeptical narratives.
+    actor_primary: "RUS"
+    actor_targets: ["DEU", "FRA", "POL", "HUN", "SVK", "ITA"]
+    dime_fil: [INFORMATION, INTELLIGENCE, DIPLOMATIC]
+    theaters: [EUCOM]
+    start_estimated: "2022-02-24"
+    end_estimated: null
+    narrative_ids:
+      - "n-rus-special-mil-op"
+      - "n-rus-nato-encirclement"
+      - "n-rus-multipolar-world"
+    confidence: 0.88
+    source_status: SEED
+
+  - campaign_id: "c-houthi-redsea-interdiction"
+    name: "Houthi maritime interdiction in Red Sea / Bab el-Mandeb"
+    description: >-
+      Sustained Houthi missile, drone, and small-boat attacks on
+      commercial shipping transiting the Red Sea, framed as solidarity
+      with Gaza, with Iranian materiel and ISR support; counter-ops by
+      US/UK and Operation Aspides.
+    actor_primary: "YEM"
+    actor_targets: ["USA", "GBR", "ISR", "EGY"]
+    dime_fil: [MILITARY, INFORMATION]
+    theaters: [CENTCOM, AFRICOM]
+    start_estimated: "2023-11-01"
+    end_estimated: null
+    narrative_ids:
+      - "n-irn-houthi-resistance"
+      - "n-irn-axis-of-resistance"
+    confidence: 0.95
+    source_status: SEED
+
+  - campaign_id: "c-prk-provocation-cycle-2024-2026"
+    name: "DPRK provocation cycle (2024–2026)"
+    description: >-
+      DPRK ballistic-missile tests, satellite launches, anti-ROK
+      rhetorical escalation framing the South as a "hostile state,"
+      and accelerated Russia–DPRK military cooperation including
+      munitions transfer and reciprocal high-level visits.
+    actor_primary: "PRK"
+    actor_targets: ["KOR", "USA", "JPN"]
+    dime_fil: [MILITARY, INFORMATION, DIPLOMATIC]
+    theaters: [INDOPACOM]
+    start_estimated: "2024-01-01"
+    end_estimated: null
+    narrative_ids:
+      - "n-prk-self-reliance-juche"
+      - "n-prk-us-hostile-policy"
+    confidence: 0.85
+    source_status: SEED
+
+  - campaign_id: "c-prc-pacific-influence"
+    name: "PRC influence in Pacific Island states"
+    description: >-
+      Diplomatic, economic, and security cooperation outreach to
+      Pacific Island states (Solomon Islands security pact 2022;
+      offered Kiribati and other agreements), competing with the
+      PIF/AUKUS-aligned US-Australia-NZ network.
+    actor_primary: "CHN"
+    actor_targets: ["SLB", "KIR", "FSM", "VUT", "PNG", "FJI"]
+    dime_fil: [DIPLOMATIC, MILITARY, ECONOMIC]
+    theaters: [INDOPACOM]
+    start_estimated: "2022-03-01"
+    end_estimated: null
+    narrative_ids:
+      - "n-prc-bri"
+      - "n-prc-us-containment"
+    confidence: 0.78
+    source_status: SEED
+
+  - campaign_id: "c-rus-africa-corps-sahel"
+    name: "Russian Africa Corps activity in the Sahel"
+    description: >-
+      Wagner / successor Africa Corps presence and influence
+      operations in Mali, Burkina Faso, Niger, and CAR following the
+      withdrawal of French and US forces; security cooperation,
+      resource extraction, and counter-Western messaging.
+    actor_primary: "RUS"
+    actor_targets: ["MLI", "BFA", "NER", "CAF"]
+    dime_fil: [MILITARY, INFORMATION, ECONOMIC, INTELLIGENCE]
+    theaters: [AFRICOM]
+    start_estimated: "2021-12-01"
+    end_estimated: null
+    narrative_ids:
+      - "n-rus-color-revolutions"
+      - "n-rus-multipolar-world"
+    confidence: 0.86
+    source_status: SEED
+
+  - campaign_id: "c-iran-proxy-mid-east-post-oct23"
+    name: "Iranian proxy operations in the Middle East (post-Oct 2023)"
+    description: >-
+      Coordinated activity by Iran-aligned actors (Hezbollah, Iraqi
+      Shia militias, Houthis, Syrian regime forces) following the Oct
+      7 2023 attacks, including attacks on US bases in Iraq/Syria,
+      Hezbollah cross-border fires into Israel, and Houthi Red Sea
+      operations.
+    actor_primary: "IRN"
+    actor_targets: ["USA", "ISR"]
+    dime_fil: [MILITARY, INFORMATION, INTELLIGENCE]
+    theaters: [CENTCOM]
+    start_estimated: "2023-10-08"
+    end_estimated: null
+    narrative_ids:
+      - "n-irn-axis-of-resistance"
+      - "n-irn-zionist-american"
+      - "n-irn-houthi-resistance"
+    confidence: 0.93
+    source_status: SEED

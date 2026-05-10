@@ -1,0 +1,175 @@
+# Phase Zero indicator taxonomy.
+# Four event categories with controlled-vocabulary subcategories.
+# CAMEO root codes are recorded where a defensible mapping exists; absence
+# of a CAMEO code is fine and just means we don't try to bridge to GDELT
+# data for that subcategory.
+
+categories:
+  POSTURE:
+    display_name: "Exercises, posture & forward presence"
+    description: >-
+      Visible military activity that signals presence, capability, and
+      commitment short of armed conflict.
+
+  SECCOOP:
+    display_name: "Security cooperation & arms transfers"
+    description: >-
+      Material and institutional support to allies and partners: arms
+      sales, training, advisory, capacity building.
+
+  GRAYZONE:
+    display_name: "Gray-zone, coercive & info/cyber"
+    description: >-
+      Activity below the threshold of armed conflict that pursues coercive
+      ends — maritime militia, lawfare, economic coercion, information
+      operations, cyber.
+
+  DIPLOMATIC:
+    display_name: "Diplomatic engagements & non-kinetic shaping"
+    description: >-
+      Diplomatic engagement, treaty and agreement activity, humanitarian
+      and civic-action missions.
+
+# Subcategory → category + (optional) CAMEO root.
+# CAMEO references: https://eventdata.parusanalytics.com/cameo.dir/CAMEO.Manual.1.1b3.pdf
+subcategories:
+  # ── POSTURE ──
+  EXERCISE_BILATERAL:
+    category: POSTURE
+    display_name: "Exercise (bilateral)"
+    cameo: "036"   # express intent to cooperate militarily / engage in mil exercise
+  EXERCISE_MULTILATERAL:
+    category: POSTURE
+    display_name: "Exercise (multilateral)"
+    cameo: "036"
+  FONOP:
+    category: POSTURE
+    display_name: "Freedom of Navigation Operation"
+    cameo: "1903"  # demonstrate military force
+  BASING_CHANGE:
+    category: POSTURE
+    display_name: "Basing / footprint change"
+  ROTATIONAL_DEPLOYMENT:
+    category: POSTURE
+    display_name: "Rotational deployment"
+  PORT_CALL:
+    category: POSTURE
+    display_name: "Port call"
+  OVERFLIGHT:
+    category: POSTURE
+    display_name: "Overflight / transit (air)"
+  PREPOSITIONING:
+    category: POSTURE
+    display_name: "Prepositioning of equipment / supplies"
+  TRANSIT_NAVAL:
+    category: POSTURE
+    display_name: "Naval transit"
+
+  # ── SECCOOP ──
+  FMS_NOTIFICATION:
+    category: SECCOOP
+    display_name: "Foreign Military Sales notification"
+    cameo: "0331"  # provide military aid
+  FMS_DELIVERY:
+    category: SECCOOP
+    display_name: "Foreign Military Sales delivery"
+    cameo: "0331"
+  IMET_PROGRAM:
+    category: SECCOOP
+    display_name: "International Military Education and Training"
+  ADVISORY_MISSION:
+    category: SECCOOP
+    display_name: "Advisory / SFA mission"
+  CAPACITY_BUILDING:
+    category: SECCOOP
+    display_name: "Capacity building"
+  WEAPONS_SALE_FOREIGN:
+    category: SECCOOP
+    display_name: "Foreign weapons sale (non-USG seller)"
+  DEFENSE_AGREEMENT:
+    category: SECCOOP
+    display_name: "Defense agreement / cooperation pact"
+    cameo: "057"   # sign formal agreement
+  INTEL_SHARING:
+    category: SECCOOP
+    display_name: "Intelligence sharing arrangement"
+
+  # ── GRAYZONE ──
+  ADIZ_INCURSION:
+    category: GRAYZONE
+    display_name: "ADIZ incursion / probe"
+    cameo: "1822"  # provide military protection / threat
+  MARITIME_MILITIA_ACTIVITY:
+    category: GRAYZONE
+    display_name: "Maritime militia / paramilitary fishing fleet"
+  LAWFARE:
+    category: GRAYZONE
+    display_name: "Lawfare (legal/treaty maneuver)"
+  ECONOMIC_COERCION:
+    category: GRAYZONE
+    display_name: "Economic coercion / trade weaponization"
+    cameo: "1722"  # impose economic sanctions / restrictions
+  INFLUENCE_OPS:
+    category: GRAYZONE
+    display_name: "Influence operations"
+  CYBER_OPS:
+    category: GRAYZONE
+    display_name: "Cyber operation"
+    cameo: "1820"
+  ELECTION_INTERFERENCE:
+    category: GRAYZONE
+    display_name: "Election interference"
+  DISINFORMATION_CAMPAIGN:
+    category: GRAYZONE
+    display_name: "Disinformation campaign"
+  TRADE_SANCTIONS:
+    category: GRAYZONE
+    display_name: "Trade sanctions / embargo"
+    cameo: "1721"
+  GREY_HULL_SHADOWING:
+    category: GRAYZONE
+    display_name: "Grey-hull shadowing / aggressive intercept"
+
+  # ── DIPLOMATIC ──
+  KLE:
+    category: DIPLOMATIC
+    display_name: "Key leader engagement"
+    cameo: "032"   # express intent to cooperate
+  STATE_VISIT:
+    category: DIPLOMATIC
+    display_name: "State visit"
+    cameo: "030"
+  DEFENSE_MINISTERIAL:
+    category: DIPLOMATIC
+    display_name: "Defense ministerial / 2+2"
+    cameo: "036"
+  TREATY_SIGNING:
+    category: DIPLOMATIC
+    display_name: "Treaty signing"
+    cameo: "057"
+  MOU_SIGNING:
+    category: DIPLOMATIC
+    display_name: "Memorandum of Understanding signing"
+    cameo: "057"
+  HA_DR:
+    category: DIPLOMATIC
+    display_name: "Humanitarian Assistance / Disaster Response"
+    cameo: "0721"  # provide humanitarian aid
+  MEDICAL_MISSION:
+    category: DIPLOMATIC
+    display_name: "Medical mission / civic action"
+    cameo: "0721"
+  CIVIC_ACTION:
+    category: DIPLOMATIC
+    display_name: "Civic-action / community engagement"
+  STRATEGIC_MESSAGING:
+    category: DIPLOMATIC
+    display_name: "Strategic public messaging / readout"
+
+# CAMEO quad classification — used to overlay cooperation vs. conflict on the
+# map without re-deriving from leaf CAMEO codes.
+cameo_quads:
+  VERBAL_COOP: "01x, 02x, 03x"
+  MATERIAL_COOP: "06x, 07x, 08x, 09x"
+  VERBAL_CONFLICT: "10x, 11x, 12x, 13x"
+  MATERIAL_CONFLICT: "17x, 18x, 19x, 20x"
