@@ -1,0 +1,287 @@
+{
+  "type": "FeatureCollection",
+  "name": "maritime_features",
+  "_note": "Curated centroids + bounding polygons for named seas, straits, and bays referenced in OSINT phase-zero coverage. Centroids are used by the offline geocoder when an event's place_name is a maritime feature only. Polygons are deliberately coarse — visualization aid, not authoritative cartography.",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Taiwan Strait",
+        "aliases": ["Taiwan Straits", "Strait of Formosa"],
+        "centroid_lat": 24.5,
+        "centroid_lon": 119.5,
+        "theater": "INDOPACOM"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[118.0, 22.0], [121.5, 22.0], [121.5, 26.5], [118.0, 26.5], [118.0, 22.0]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "South China Sea",
+        "aliases": ["West Philippine Sea"],
+        "centroid_lat": 13.0,
+        "centroid_lon": 115.0,
+        "theater": "INDOPACOM"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[103.0, 0.0], [122.0, 0.0], [122.0, 23.5], [103.0, 23.5], [103.0, 0.0]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "East China Sea",
+        "aliases": [],
+        "centroid_lat": 29.0,
+        "centroid_lon": 125.0,
+        "theater": "INDOPACOM"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[120.0, 25.0], [131.0, 25.0], [131.0, 33.0], [120.0, 33.0], [120.0, 25.0]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Yellow Sea",
+        "aliases": ["West Sea"],
+        "centroid_lat": 35.5,
+        "centroid_lon": 123.5,
+        "theater": "INDOPACOM"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[119.0, 32.0], [127.0, 32.0], [127.0, 39.0], [119.0, 39.0], [119.0, 32.0]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Sea of Japan",
+        "aliases": ["East Sea"],
+        "centroid_lat": 40.0,
+        "centroid_lon": 134.0,
+        "theater": "INDOPACOM"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[128.0, 34.0], [142.0, 34.0], [142.0, 47.0], [128.0, 47.0], [128.0, 34.0]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Sea of Okhotsk",
+        "aliases": [],
+        "centroid_lat": 53.0,
+        "centroid_lon": 148.0,
+        "theater": "INDOPACOM"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[140.0, 44.0], [157.0, 44.0], [157.0, 60.0], [140.0, 60.0], [140.0, 44.0]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Bering Sea",
+        "aliases": [],
+        "centroid_lat": 58.0,
+        "centroid_lon": -179.0,
+        "theater": "NORTHCOM"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[162.0, 53.0], [-157.0, 53.0], [-157.0, 66.0], [162.0, 66.0], [162.0, 53.0]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Strait of Malacca",
+        "aliases": ["Malacca Strait"],
+        "centroid_lat": 4.0,
+        "centroid_lon": 100.0,
+        "theater": "INDOPACOM"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[97.0, 1.0], [104.0, 1.0], [104.0, 7.0], [97.0, 7.0], [97.0, 1.0]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Bab el-Mandeb",
+        "aliases": ["Bab al-Mandab", "Mandeb Strait"],
+        "centroid_lat": 12.6,
+        "centroid_lon": 43.4,
+        "theater": "CENTCOM"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[42.5, 11.5], [44.5, 11.5], [44.5, 13.5], [42.5, 13.5], [42.5, 11.5]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Red Sea",
+        "aliases": [],
+        "centroid_lat": 22.0,
+        "centroid_lon": 38.0,
+        "theater": "CENTCOM"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[32.0, 12.0], [44.0, 12.0], [44.0, 30.0], [32.0, 30.0], [32.0, 12.0]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Gulf of Aden",
+        "aliases": [],
+        "centroid_lat": 12.5,
+        "centroid_lon": 48.0,
+        "theater": "CENTCOM"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[43.0, 10.0], [52.0, 10.0], [52.0, 16.0], [43.0, 16.0], [43.0, 10.0]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Strait of Hormuz",
+        "aliases": [],
+        "centroid_lat": 26.6,
+        "centroid_lon": 56.5,
+        "theater": "CENTCOM"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[55.5, 25.5], [57.5, 25.5], [57.5, 27.5], [55.5, 27.5], [55.5, 25.5]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Persian Gulf",
+        "aliases": ["Arabian Gulf"],
+        "centroid_lat": 27.0,
+        "centroid_lon": 51.0,
+        "theater": "CENTCOM"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[48.0, 24.0], [57.0, 24.0], [57.0, 30.0], [48.0, 30.0], [48.0, 24.0]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Black Sea",
+        "aliases": [],
+        "centroid_lat": 43.5,
+        "centroid_lon": 34.0,
+        "theater": "EUCOM"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[27.0, 40.0], [42.0, 40.0], [42.0, 47.0], [27.0, 47.0], [27.0, 40.0]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Mediterranean Sea",
+        "aliases": [],
+        "centroid_lat": 37.0,
+        "centroid_lon": 17.0,
+        "theater": "EUCOM"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-6.0, 30.0], [37.0, 30.0], [37.0, 45.0], [-6.0, 45.0], [-6.0, 30.0]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "North Sea",
+        "aliases": [],
+        "centroid_lat": 56.0,
+        "centroid_lon": 3.0,
+        "theater": "EUCOM"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-4.0, 51.0], [9.0, 51.0], [9.0, 61.0], [-4.0, 61.0], [-4.0, 51.0]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Baltic Sea",
+        "aliases": [],
+        "centroid_lat": 58.5,
+        "centroid_lon": 19.0,
+        "theater": "EUCOM"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[10.0, 53.0], [30.0, 53.0], [30.0, 66.0], [10.0, 66.0], [10.0, 53.0]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Caribbean Sea",
+        "aliases": [],
+        "centroid_lat": 15.0,
+        "centroid_lon": -75.0,
+        "theater": "SOUTHCOM"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-88.0, 9.0], [-60.0, 9.0], [-60.0, 22.0], [-88.0, 22.0], [-88.0, 9.0]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Gulf of Mexico",
+        "aliases": [],
+        "centroid_lat": 25.0,
+        "centroid_lon": -90.0,
+        "theater": "NORTHCOM"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-98.0, 18.0], [-81.0, 18.0], [-81.0, 31.0], [-98.0, 31.0], [-98.0, 18.0]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Drake Passage",
+        "aliases": [],
+        "centroid_lat": -58.0,
+        "centroid_lon": -65.0,
+        "theater": "SOUTHCOM"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-70.0, -62.0], [-58.0, -62.0], [-58.0, -54.0], [-70.0, -54.0], [-70.0, -62.0]]]
+      }
+    }
+  ]
+}

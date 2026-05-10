@@ -1,0 +1,361 @@
+# Source registry. Each entry binds an adapter (Python module) to its
+# operational config: enabled/disabled, fetch cadence, secret keys, and
+# adapter-specific options. APScheduler reads `cron` to schedule runs.
+#
+# tier values map to core/schema.py:SourceTier:
+#   OFFICIAL_USG | OFFICIAL_FOREIGN | STATE_MEDIA | WIRE_NEWS |
+#   OPEN_ACADEMIC | COMMERCIAL | USER_UPLOAD
+#
+# To enable a disabled source: set `enabled: true` AND populate the
+# referenced secret in .env (or via the configured SecretsProvider).
+#
+# Cron strings use 5-field POSIX cron syntax.
+
+sources:
+  # ── US OFFICIAL ─────────────────────────────────────────────────
+  - name: dvids
+    adapter: phase_zero.ingest.adapters.dvids
+    enabled: true
+    tier: OFFICIAL_USG
+    language: en
+    cron: "*/30 * * * *"
+    secret_key: DVIDS_API_KEY
+    requires_secret: true
+    options:
+      base_url: "https://api.dvidshub.net"
+      categories: [news]
+
+  - name: dod_news
+    adapter: phase_zero.ingest.adapters.dod_news
+    enabled: true
+    tier: OFFICIAL_USG
+    language: en
+    cron: "0 */2 * * *"
+    options:
+      feed_url: "https://www.defense.gov/DesktopModules/ArticleCS/RSS.ashx?ContentType=1&Site=945&max=100"
+
+  - name: state_dept
+    adapter: phase_zero.ingest.adapters.state_dept
+    enabled: true
+    tier: OFFICIAL_USG
+    language: en
+    cron: "0 */2 * * *"
+    options:
+      feed_url: "https://www.state.gov/feed/"
+
+  - name: eucom_press
+    adapter: phase_zero.ingest.adapters.eucom_press
+    enabled: true
+    tier: OFFICIAL_USG
+    language: en
+    cron: "0 */3 * * *"
+    options:
+      feed_url: "https://www.eucom.mil/Newsroom/RSSFeed"
+
+  - name: indopacom_press
+    adapter: phase_zero.ingest.adapters.indopacom_press
+    enabled: true
+    tier: OFFICIAL_USG
+    language: en
+    cron: "0 */3 * * *"
+    options:
+      feed_url: "https://www.pacom.mil/Media/News/RSS"
+
+  - name: africom_press
+    adapter: phase_zero.ingest.adapters.africom_press
+    enabled: true
+    tier: OFFICIAL_USG
+    language: en
+    cron: "0 */3 * * *"
+    options:
+      feed_url: "https://www.africom.mil/RSS"
+
+  - name: centcom_press
+    adapter: phase_zero.ingest.adapters.centcom_press
+    enabled: true
+    tier: OFFICIAL_USG
+    language: en
+    cron: "0 */3 * * *"
+    options:
+      feed_url: "https://www.centcom.mil/MEDIA/News-Articles/RSS"
+
+  - name: southcom_press
+    adapter: phase_zero.ingest.adapters.southcom_press
+    enabled: true
+    tier: OFFICIAL_USG
+    language: en
+    cron: "0 */3 * * *"
+    options:
+      feed_url: "https://www.southcom.mil/Media/News-Articles/RSS"
+
+  - name: northcom_press
+    adapter: phase_zero.ingest.adapters.northcom_press
+    enabled: true
+    tier: OFFICIAL_USG
+    language: en
+    cron: "0 */6 * * *"
+    options:
+      feed_url: "https://www.northcom.mil/Newsroom/RSS"
+
+  # ── OPEN ACADEMIC / SPECIALIST ──────────────────────────────────
+  - name: usni_fleet
+    adapter: phase_zero.ingest.adapters.usni_fleet
+    enabled: true
+    tier: OPEN_ACADEMIC
+    language: en
+    cron: "0 14 * * 1"  # Monday afternoons; weekly post
+    options:
+      feed_url: "https://news.usni.org/category/usni-news/usni-news-fleet-marine-tracker/feed"
+
+  # ── ADVERSARY STATE MEDIA — ENGLISH EDITIONS ────────────────────
+  - name: tass_en
+    adapter: phase_zero.ingest.adapters.tass
+    enabled: true
+    tier: STATE_MEDIA
+    language: en
+    cron: "0 */2 * * *"
+    options:
+      feed_url: "https://tass.com/rss/v2.xml"
+
+  - name: ria_en
+    adapter: phase_zero.ingest.adapters.ria
+    enabled: true
+    tier: STATE_MEDIA
+    language: en
+    cron: "0 */2 * * *"
+    options:
+      feed_url: "https://en.rian.ru/export/rss2/index.xml"
+
+  - name: pla_daily_en
+    adapter: phase_zero.ingest.adapters.pla_daily_en
+    enabled: true
+    tier: STATE_MEDIA
+    language: en
+    cron: "0 */2 * * *"
+    options:
+      feed_url: "http://eng.chinamil.com.cn/rss/index.xml"
+
+  - name: xinhua_en
+    adapter: phase_zero.ingest.adapters.xinhua
+    enabled: true
+    tier: STATE_MEDIA
+    language: en
+    cron: "0 */2 * * *"
+    options:
+      feed_url: "https://english.news.cn/rss/world.xml"
+
+  - name: kcna_watch
+    adapter: phase_zero.ingest.adapters.kcna_watch
+    enabled: true
+    tier: STATE_MEDIA
+    language: en
+    cron: "0 */3 * * *"
+    options:
+      feed_url: "https://kcnawatch.org/feed/"
+
+  - name: irna_en
+    adapter: phase_zero.ingest.adapters.irna
+    enabled: true
+    tier: STATE_MEDIA
+    language: en
+    cron: "0 */3 * * *"
+    options:
+      feed_url: "https://en.irna.ir/rss"
+
+  # ── ADVERSARY STATE MEDIA — RAW LANGUAGE (translation pipeline) ─
+  - name: pla_daily_cn
+    adapter: phase_zero.ingest.adapters.pla_daily_cn
+    enabled: true
+    tier: STATE_MEDIA
+    language: zh
+    cron: "0 */3 * * *"
+    options:
+      feed_url: "http://www.81.cn/yw_208727/rss.xml"
+
+  - name: kcna_kr
+    adapter: phase_zero.ingest.adapters.kcna_kr
+    enabled: true
+    tier: STATE_MEDIA
+    language: ko
+    cron: "0 */6 * * *"
+    options:
+      # KCNA Watch hosts an aggregator with original Korean texts; direct
+      # KCNA blocks Western IPs.
+      feed_url: "https://kcnawatch.org/feed/?lang=ko"
+
+  # ── FOREIGN OFFICIAL (generic RSS) ──────────────────────────────
+  # The rss_generic adapter handles any vanilla RSS feed; one entry per
+  # source so we can tier and cron them independently.
+  - name: uk_mod
+    adapter: phase_zero.ingest.adapters.rss_generic
+    enabled: true
+    tier: OFFICIAL_FOREIGN
+    language: en
+    cron: "0 */4 * * *"
+    options:
+      feed_url: "https://www.gov.uk/government/organisations/ministry-of-defence.atom"
+      country: "GBR"
+
+  - name: japan_mofa
+    adapter: phase_zero.ingest.adapters.rss_generic
+    enabled: true
+    tier: OFFICIAL_FOREIGN
+    language: en
+    cron: "0 */4 * * *"
+    options:
+      feed_url: "https://www.mofa.go.jp/rss/index.xml"
+      country: "JPN"
+
+  - name: japan_mod
+    adapter: phase_zero.ingest.adapters.rss_generic
+    enabled: true
+    tier: OFFICIAL_FOREIGN
+    language: en
+    cron: "0 */4 * * *"
+    options:
+      feed_url: "https://www.mod.go.jp/en/rss.xml"
+      country: "JPN"
+
+  - name: rok_mnd
+    adapter: phase_zero.ingest.adapters.rss_generic
+    enabled: true
+    tier: OFFICIAL_FOREIGN
+    language: en
+    cron: "0 */4 * * *"
+    options:
+      feed_url: "https://www.mnd.go.kr/eng/rss/index.do"
+      country: "KOR"
+
+  - name: au_defence
+    adapter: phase_zero.ingest.adapters.rss_generic
+    enabled: true
+    tier: OFFICIAL_FOREIGN
+    language: en
+    cron: "0 */6 * * *"
+    options:
+      feed_url: "https://www.defence.gov.au/news-events/news.rss"
+      country: "AUS"
+
+  - name: nato_news
+    adapter: phase_zero.ingest.adapters.rss_generic
+    enabled: true
+    tier: OFFICIAL_FOREIGN
+    language: en
+    cron: "0 */3 * * *"
+    options:
+      feed_url: "https://www.nato.int/cps/en/natohq/news.xml"
+      country: null
+
+  # ── SCAFFOLDED, DISABLED ────────────────────────────────────────
+  # Imagery
+  - name: planet_labs
+    adapter: phase_zero.ingest.adapters._imagery.planet_labs
+    enabled: false
+    tier: COMMERCIAL
+    language: en
+    cron: "0 4 * * *"
+    secret_key: PLANET_API_KEY
+    requires_secret: true
+
+  - name: sentinel2
+    adapter: phase_zero.ingest.adapters._imagery.sentinel2
+    enabled: false
+    tier: OPEN_ACADEMIC
+    language: en
+    cron: "0 5 * * *"
+    secret_key: SENTINEL_USERNAME
+    requires_secret: true
+
+  # AIS
+  - name: spire_ais
+    adapter: phase_zero.ingest.adapters._ais.spire
+    enabled: false
+    tier: COMMERCIAL
+    language: en
+    cron: "*/15 * * * *"
+    secret_key: SPIRE_API_TOKEN
+    requires_secret: true
+
+  - name: marine_traffic_ais
+    adapter: phase_zero.ingest.adapters._ais.marine_traffic
+    enabled: false
+    tier: COMMERCIAL
+    language: en
+    cron: "*/15 * * * *"
+    secret_key: MARINETRAFFIC_API_KEY
+    requires_secret: true
+
+  # Social
+  - name: x_twitter
+    adapter: phase_zero.ingest.adapters._social.x_twitter
+    enabled: false
+    tier: WIRE_NEWS
+    language: en
+    cron: "*/10 * * * *"
+    secret_key: X_BEARER_TOKEN
+    requires_secret: true
+    notes: |
+      Disabled by default. X (Twitter) API access is paid and the v2 API
+      ToS restricts use; activation requires explicit operator decision.
+
+  - name: telegram
+    adapter: phase_zero.ingest.adapters._social.telegram
+    enabled: false
+    tier: WIRE_NEWS
+    language: en
+    cron: "*/10 * * * *"
+    secret_key: TELEGRAM_API_HASH
+    requires_secret: true
+    notes: |
+      Disabled by default. Telegram API ToS restricts automated channel
+      monitoring; activation requires explicit operator decision and a
+      phone-bound bot account.
+
+  - name: vk
+    adapter: phase_zero.ingest.adapters._social.vk
+    enabled: false
+    tier: WIRE_NEWS
+    language: ru
+    cron: "*/30 * * * *"
+    secret_key: VK_TOKEN
+    requires_secret: true
+    notes: |
+      Disabled by default. Russian platform; consider sanctions and ToS
+      implications before activation.
+
+  # Commercial intel
+  - name: janes
+    adapter: phase_zero.ingest.adapters._commercial.janes
+    enabled: false
+    tier: COMMERCIAL
+    language: en
+    cron: "0 */2 * * *"
+    secret_key: JANES_API_KEY
+    requires_secret: true
+
+  - name: recorded_future
+    adapter: phase_zero.ingest.adapters._commercial.recorded_future
+    enabled: false
+    tier: COMMERCIAL
+    language: en
+    cron: "0 */2 * * *"
+    secret_key: RECORDED_FUTURE_API_KEY
+    requires_secret: true
+
+  - name: dataminr
+    adapter: phase_zero.ingest.adapters._commercial.dataminr
+    enabled: false
+    tier: COMMERCIAL
+    language: en
+    cron: "*/15 * * * *"
+    secret_key: DATAMINR_API_KEY
+    requires_secret: true
+
+  - name: stratfor
+    adapter: phase_zero.ingest.adapters._commercial.stratfor
+    enabled: false
+    tier: COMMERCIAL
+    language: en
+    cron: "0 */6 * * *"
+    secret_key: STRATFOR_API_KEY
+    requires_secret: true

@@ -1,0 +1,55 @@
+{
+  "type": "FeatureCollection",
+  "name": "gcc_aor_maritime",
+  "_note": "PLACEHOLDER maritime-AOR approximations. UCP maritime boundaries are the messiest part of the AOR question — the DoD does not publish a clean public shapefile. These are coarse, hand-drawn, deliberately conservative. Treat as visualization aid only.",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {"theater": "INDOPACOM", "approximation": "hand-drawn", "subregion": "Western Pacific"},
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[100.0, -50.0], [180.0, -50.0], [180.0, 65.0], [100.0, 65.0], [100.0, -50.0]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {"theater": "CENTCOM", "approximation": "hand-drawn", "subregion": "Arabian / Red Sea"},
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[32.0, 8.0], [78.0, 8.0], [78.0, 30.0], [32.0, 30.0], [32.0, 8.0]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {"theater": "EUCOM", "approximation": "hand-drawn", "subregion": "Mediterranean / North Atlantic / Baltic"},
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-30.0, 30.0], [42.0, 30.0], [42.0, 72.0], [-30.0, 72.0], [-30.0, 30.0]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {"theater": "AFRICOM", "approximation": "hand-drawn", "subregion": "Atlantic / Indian Ocean West Africa"},
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-30.0, -40.0], [55.0, -40.0], [55.0, 30.0], [-30.0, 30.0], [-30.0, -40.0]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {"theater": "NORTHCOM", "approximation": "hand-drawn", "subregion": "North Atlantic / North Pacific approaches"},
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-180.0, 14.0], [-50.0, 14.0], [-50.0, 80.0], [-180.0, 80.0], [-180.0, 14.0]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {"theater": "SOUTHCOM", "approximation": "hand-drawn", "subregion": "Caribbean / South Atlantic / South Pacific"},
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-100.0, -60.0], [-25.0, -60.0], [-25.0, 14.0], [-100.0, 14.0], [-100.0, -60.0]]]
+      }
+    }
+  ]
+}

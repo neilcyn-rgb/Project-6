@@ -1,0 +1,59 @@
+# Non-secret defaults. Override via env vars or settings.local.toml.
+# Real secrets come from the SecretsProvider (env / file / vault).
+
+[app]
+title = "Phase Zero Indications"
+default_theater = "GLOBAL"
+default_time_window_days = 30
+
+[ingest]
+schedule_enabled = true
+default_lookback_days = 7
+raw_dir = "data/raw"
+processed_dir = "data/processed"
+dlq_dir = "data/dlq"
+
+[map]
+default_zoom = 2
+default_center_lat = 20.0
+default_center_lon = 0.0
+tile_url_dev = "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png"
+# Hardened deploy: point at self-hosted TileServer-GL serving MBTiles
+# under data/geo/tiles/. Configure via env: PHASE_ZERO_TILE_URL.
+tile_url_prod = "/tiles/{z}/{x}/{y}.png"
+
+[geocode]
+gazetteer_path = "data/geo/geonames_cities500.sqlite"
+maritime_features_path = "data/geo/maritime_features.geojson"
+aor_land_path = "data/geo/gcc_aor_land.geojson"
+aor_maritime_path = "data/geo/gcc_aor_maritime.geojson"
+
+[dedup]
+# Layer-1 hash buckets lat/lon to ~11km (1 decimal place).
+hash_geo_decimal_places = 1
+# Layer-2 fuzzy similarity thresholds.
+fuzzy_minhash_threshold = 0.78
+fuzzy_tfidf_threshold = 0.85
+# v0.1: suggest only, never auto-merge across sources of differing tier.
+fuzzy_auto_merge = false
+
+[narrative]
+# Keyword pass match minimum score for a NarrativeLink to be recorded.
+keyword_min_match_score = 0.6
+# Embedding cosine threshold (v0.2 only; ignored in v0.1).
+embedding_threshold = 0.78
+
+[posture]
+auto_rebuild_on_ingest = true
+fonop_cadence_window_days = 30
+adiz_rate_window_days = 30
+
+[translation]
+provider = "argos"
+languages = ["ru", "zh", "ko", "fa"]
+quality_floor = 0.30  # below this, mark translated_text but flag low-confidence
+
+[ui]
+events_per_page = 50
+narrative_card_event_window_days = 30
+posture_default_layer = "events"  # events | posture | both

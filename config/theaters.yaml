@@ -1,0 +1,253 @@
+# Geographic Combatant Command (GCC) AOR metadata and country-to-AOR mapping.
+#
+# AOR boundaries are based on the Unified Command Plan; the polygon files in
+# data/geo/gcc_aor_*.geojson are approximations, since DoD does not publish
+# clean public shapefiles of UCP boundaries (especially maritime).
+#
+# This mapping is the canonical source for theater resolution by ISO3.
+# Maritime / sub-state / overlapping cases are resolved at ingest time using
+# point-in-polygon against the AOR polygons; the per-country mapping below
+# is the fast path.
+
+theaters:
+  EUCOM:
+    display_name: "U.S. European Command"
+    short: "Europe"
+    color: "#1f77b4"
+  AFRICOM:
+    display_name: "U.S. Africa Command"
+    short: "Africa"
+    color: "#8c564b"
+  CENTCOM:
+    display_name: "U.S. Central Command"
+    short: "Middle East / Central Asia"
+    color: "#d62728"
+  INDOPACOM:
+    display_name: "U.S. Indo-Pacific Command"
+    short: "Indo-Pacific"
+    color: "#2ca02c"
+  NORTHCOM:
+    display_name: "U.S. Northern Command"
+    short: "North America"
+    color: "#9467bd"
+  SOUTHCOM:
+    display_name: "U.S. Southern Command"
+    short: "Latin America / Caribbean"
+    color: "#ff7f0e"
+  GLOBAL:
+    display_name: "Global / multi-theater"
+    short: "Global"
+    color: "#7f7f7f"
+
+# country_iso3 -> AOR. Source: USCG/DoD UCP descriptions, Wikipedia
+# UCP map, and the GCC official "areas of responsibility" pages.
+# Reviewed: 2026-05.
+country_to_theater:
+  # ── EUCOM ──
+  ALB: EUCOM   # Albania
+  AND: EUCOM   # Andorra
+  ARM: EUCOM   # Armenia
+  AUT: EUCOM   # Austria
+  AZE: EUCOM   # Azerbaijan
+  BLR: EUCOM   # Belarus
+  BEL: EUCOM   # Belgium
+  BIH: EUCOM   # Bosnia and Herzegovina
+  BGR: EUCOM   # Bulgaria
+  HRV: EUCOM   # Croatia
+  CYP: EUCOM   # Cyprus
+  CZE: EUCOM   # Czechia
+  DNK: EUCOM   # Denmark
+  EST: EUCOM   # Estonia
+  FIN: EUCOM   # Finland
+  FRA: EUCOM   # France
+  GEO: EUCOM   # Georgia
+  DEU: EUCOM   # Germany
+  GRC: EUCOM   # Greece
+  HUN: EUCOM   # Hungary
+  ISL: EUCOM   # Iceland
+  IRL: EUCOM   # Ireland
+  ITA: EUCOM   # Italy
+  XKX: EUCOM   # Kosovo
+  LVA: EUCOM   # Latvia
+  LIE: EUCOM   # Liechtenstein
+  LTU: EUCOM   # Lithuania
+  LUX: EUCOM   # Luxembourg
+  MLT: EUCOM   # Malta
+  MDA: EUCOM   # Moldova
+  MCO: EUCOM   # Monaco
+  MNE: EUCOM   # Montenegro
+  NLD: EUCOM   # Netherlands
+  MKD: EUCOM   # North Macedonia
+  NOR: EUCOM   # Norway
+  POL: EUCOM   # Poland
+  PRT: EUCOM   # Portugal
+  ROU: EUCOM   # Romania
+  RUS: EUCOM   # Russia (entire AOR; PACOM does not cover Russian Far East under current UCP)
+  SMR: EUCOM   # San Marino
+  SRB: EUCOM   # Serbia
+  SVK: EUCOM   # Slovakia
+  SVN: EUCOM   # Slovenia
+  ESP: EUCOM   # Spain
+  SWE: EUCOM   # Sweden
+  CHE: EUCOM   # Switzerland
+  TUR: EUCOM   # Turkey
+  UKR: EUCOM   # Ukraine
+  GBR: EUCOM   # United Kingdom
+  VAT: EUCOM   # Vatican
+
+  # ── AFRICOM ──
+  DZA: AFRICOM  # Algeria
+  AGO: AFRICOM  # Angola
+  BEN: AFRICOM  # Benin
+  BWA: AFRICOM  # Botswana
+  BFA: AFRICOM  # Burkina Faso
+  BDI: AFRICOM  # Burundi
+  CMR: AFRICOM  # Cameroon
+  CPV: AFRICOM  # Cabo Verde
+  CAF: AFRICOM  # Central African Republic
+  TCD: AFRICOM  # Chad
+  COM: AFRICOM  # Comoros
+  COG: AFRICOM  # Congo
+  COD: AFRICOM  # DR Congo
+  CIV: AFRICOM  # Côte d'Ivoire
+  DJI: AFRICOM  # Djibouti
+  GNQ: AFRICOM  # Equatorial Guinea
+  ERI: AFRICOM  # Eritrea
+  SWZ: AFRICOM  # Eswatini
+  ETH: AFRICOM  # Ethiopia
+  GAB: AFRICOM  # Gabon
+  GMB: AFRICOM  # Gambia
+  GHA: AFRICOM  # Ghana
+  GIN: AFRICOM  # Guinea
+  GNB: AFRICOM  # Guinea-Bissau
+  KEN: AFRICOM  # Kenya
+  LSO: AFRICOM  # Lesotho
+  LBR: AFRICOM  # Liberia
+  LBY: AFRICOM  # Libya
+  MDG: AFRICOM  # Madagascar
+  MWI: AFRICOM  # Malawi
+  MLI: AFRICOM  # Mali
+  MRT: AFRICOM  # Mauritania
+  MUS: AFRICOM  # Mauritius
+  MAR: AFRICOM  # Morocco
+  MOZ: AFRICOM  # Mozambique
+  NAM: AFRICOM  # Namibia
+  NER: AFRICOM  # Niger
+  NGA: AFRICOM  # Nigeria
+  RWA: AFRICOM  # Rwanda
+  STP: AFRICOM  # São Tomé and Príncipe
+  SEN: AFRICOM  # Senegal
+  SYC: AFRICOM  # Seychelles
+  SLE: AFRICOM  # Sierra Leone
+  SOM: AFRICOM  # Somalia
+  ZAF: AFRICOM  # South Africa
+  SSD: AFRICOM  # South Sudan
+  SDN: AFRICOM  # Sudan
+  TZA: AFRICOM  # Tanzania
+  TGO: AFRICOM  # Togo
+  TUN: AFRICOM  # Tunisia
+  UGA: AFRICOM  # Uganda
+  ZMB: AFRICOM  # Zambia
+  ZWE: AFRICOM  # Zimbabwe
+  EGY: AFRICOM  # Egypt (note: Egypt is sometimes shown under CENTCOM in older maps, but is AFRICOM under current UCP)
+
+  # ── CENTCOM ──
+  AFG: CENTCOM  # Afghanistan
+  BHR: CENTCOM  # Bahrain
+  IRN: CENTCOM  # Iran
+  IRQ: CENTCOM  # Iraq
+  ISR: CENTCOM  # Israel (moved from EUCOM to CENTCOM in 2021)
+  JOR: CENTCOM  # Jordan
+  KAZ: CENTCOM  # Kazakhstan
+  KWT: CENTCOM  # Kuwait
+  KGZ: CENTCOM  # Kyrgyzstan
+  LBN: CENTCOM  # Lebanon
+  OMN: CENTCOM  # Oman
+  PAK: CENTCOM  # Pakistan
+  PSE: CENTCOM  # Palestine
+  QAT: CENTCOM  # Qatar
+  SAU: CENTCOM  # Saudi Arabia
+  SYR: CENTCOM  # Syria
+  TJK: CENTCOM  # Tajikistan
+  TKM: CENTCOM  # Turkmenistan
+  ARE: CENTCOM  # United Arab Emirates
+  UZB: CENTCOM  # Uzbekistan
+  YEM: CENTCOM  # Yemen
+
+  # ── INDOPACOM ──
+  AUS: INDOPACOM  # Australia
+  BGD: INDOPACOM  # Bangladesh
+  BTN: INDOPACOM  # Bhutan
+  BRN: INDOPACOM  # Brunei
+  KHM: INDOPACOM  # Cambodia
+  CHN: INDOPACOM  # China
+  PRK: INDOPACOM  # DPRK / North Korea
+  FJI: INDOPACOM  # Fiji
+  IND: INDOPACOM  # India
+  IDN: INDOPACOM  # Indonesia
+  JPN: INDOPACOM  # Japan
+  KIR: INDOPACOM  # Kiribati
+  KOR: INDOPACOM  # South Korea
+  LAO: INDOPACOM  # Laos
+  MYS: INDOPACOM  # Malaysia
+  MDV: INDOPACOM  # Maldives
+  MHL: INDOPACOM  # Marshall Islands
+  FSM: INDOPACOM  # Micronesia
+  MNG: INDOPACOM  # Mongolia
+  MMR: INDOPACOM  # Myanmar
+  NRU: INDOPACOM  # Nauru
+  NPL: INDOPACOM  # Nepal
+  NZL: INDOPACOM  # New Zealand
+  PLW: INDOPACOM  # Palau
+  PNG: INDOPACOM  # Papua New Guinea
+  PHL: INDOPACOM  # Philippines
+  WSM: INDOPACOM  # Samoa
+  SGP: INDOPACOM  # Singapore
+  SLB: INDOPACOM  # Solomon Islands
+  LKA: INDOPACOM  # Sri Lanka
+  TWN: INDOPACOM  # Taiwan
+  THA: INDOPACOM  # Thailand
+  TLS: INDOPACOM  # Timor-Leste
+  TON: INDOPACOM  # Tonga
+  TUV: INDOPACOM  # Tuvalu
+  VUT: INDOPACOM  # Vanuatu
+  VNM: INDOPACOM  # Vietnam
+
+  # ── NORTHCOM ──
+  CAN: NORTHCOM  # Canada
+  MEX: NORTHCOM  # Mexico
+  USA: NORTHCOM  # United States
+  BHS: NORTHCOM  # Bahamas
+  CUB: NORTHCOM  # Cuba (NORTHCOM AOR per UCP)
+
+  # ── SOUTHCOM ──
+  ARG: SOUTHCOM  # Argentina
+  ATG: SOUTHCOM  # Antigua and Barbuda
+  BLZ: SOUTHCOM  # Belize
+  BOL: SOUTHCOM  # Bolivia
+  BRA: SOUTHCOM  # Brazil
+  BRB: SOUTHCOM  # Barbados
+  CHL: SOUTHCOM  # Chile
+  COL: SOUTHCOM  # Colombia
+  CRI: SOUTHCOM  # Costa Rica
+  DMA: SOUTHCOM  # Dominica
+  DOM: SOUTHCOM  # Dominican Republic
+  ECU: SOUTHCOM  # Ecuador
+  SLV: SOUTHCOM  # El Salvador
+  GRD: SOUTHCOM  # Grenada
+  GTM: SOUTHCOM  # Guatemala
+  GUY: SOUTHCOM  # Guyana
+  HTI: SOUTHCOM  # Haiti
+  HND: SOUTHCOM  # Honduras
+  JAM: SOUTHCOM  # Jamaica
+  NIC: SOUTHCOM  # Nicaragua
+  PAN: SOUTHCOM  # Panama
+  PRY: SOUTHCOM  # Paraguay
+  PER: SOUTHCOM  # Peru
+  KNA: SOUTHCOM  # Saint Kitts and Nevis
+  LCA: SOUTHCOM  # Saint Lucia
+  VCT: SOUTHCOM  # Saint Vincent and the Grenadines
+  SUR: SOUTHCOM  # Suriname
+  TTO: SOUTHCOM  # Trinidad and Tobago
+  URY: SOUTHCOM  # Uruguay
+  VEN: SOUTHCOM  # Venezuela
