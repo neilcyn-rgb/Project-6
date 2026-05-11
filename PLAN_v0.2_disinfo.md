@@ -568,8 +568,193 @@ and `NarrativePosture`)**
 
 ## Counter-narrative source landscape
 
-*Research pass in progress (Agent B). Findings populate this section
-in a follow-up commit, ahead of v0.2.2 implementation.*
+Research output for v0.2.2 ingest planning. Curated list of live
+institutional counter-disinformation sources aligned to the NATO/EU
+customer base. **USG sources excluded** per the customer-orientation
+statement; see "Wound-down / out of scope" below.
+
+### Curated source list
+
+Fields match the intended `config/counter_narrative_sources.yaml`
+schema. Access method is one of: `api`, `rss`, `json_dump`,
+`html_scrape`, `manual`.
+
+| name | organization | access | license posture | language | focus | notes |
+|---|---|---|---|---|---|---|
+| `euvsdisinfo` | EEAS East StratCom Task Force | api (undocumented `api.veedoo.io`) + csv_dump fallback (Mendeley / data.europa.eu) | EU institutional reuse (Decision 2011/833/EU) — attribution OK | EN + 15 source langs | Pro-Kremlin disinfo only (RU/BY); 19k+ cases | **Primary anchor.** Spoof browser UA; falls back to mirrored dumps if API rate-limits. |
+| `eeas_stratcom_division` | EEAS Strategic Communication & Foresight | html_scrape | EU reuse policy | EN | East / Western Balkans / South (MENA-Sahel) FIMI | West Balkans + South have no public DB beyond annual FIMI Threat Report; scrape low cadence. |
+| `edmo_factcheck_repo` | European Digital Media Observatory (EUI) | html_scrape + per-hub aggregation | Mixed (per IFCN member license) | 24+ EU langs | All themes; strong on EU election integrity | Aggregates 15 EDMO national hubs. |
+| `edmo_hubs_meta` | EDMO national hubs network | html_scrape per hub | Per-hub | DE/AT, FR, IT, ES/PT, NL/BE, NORDIC, BG/RO, EE/LV/LT, HR/SI, GR/MT/CY, HU, CZ/SK, PL, IE, MT | National disinfo + Russia/Ukraine spillover | 15 hubs total (GADMO, DE FACTO, IDMO, IBERIFIER, BENEDMO, NORDIS, BROD, BECID, ADMO, MedDMO, LAKMUSZ, CEDMO, plus PL / IE / MT). |
+| `nato_stratcom_coe` | NATO StratCom COE (Riga) | html_scrape | Non-commercial reuse + attribution | EN | Russia, PRC, AI-driven IO, social manipulation | **Analytical reports, not debunks.** Store as `source_type: analytical_report`. Robotrolling discontinued Oct 2022, replaced by Virtual Manipulation Brief. |
+| `eu_disinfolab` | EU DisinfoLab (Brussels NGO) | html_scrape + newsletter scrape | Restrictive — quote sparingly | EN | Doppelganger, DSA, AI manipulation, climate, elections | Investigations, not a debunks DB. |
+| `fullfact` | Full Fact (UK charity) | rss (`/feed/`) + legacy API | CC BY-NC (verify per article) | EN | UK politics, NHS, immigration, climate | RSS confirmed active. |
+| `maldita` | Fundación Maldita.es | html_scrape | Restrictive — "licencia específica" | ES | Spain + Spanish-language EU diaspora; health, immigration, prebunking | No machine-readable feed; high scrape maintenance. |
+| `afp_factcheck` | Agence France-Presse | rss + html_scrape — **ClaimReview JSON-LD only** | **Commercial license required** for body text | FR + 26 langs | Global; strongest EU + Francophone Africa | Largest EU fact-check operation by volume. Body text licensed; ingest metadata only. |
+| `correctiv_faktencheck` | CORRECTIV gGmbH | rss + html_scrape | Free reuse for public interest; attribution required | DE | DE + DACH spillover; far-right, Russia/Ukraine | **Left ClaimReview standard.** Structured-data ingest will degrade; add a ClaimReview emission monitor. |
+| `dpa_faktencheck` | Deutsche Presse-Agentur | html_scrape — **ClaimReview JSON-LD only** | **Commercial wire** — paid license for body text | DE | DE mainstream + DACH | Anchor of Faktencheck21 (70+ DE media houses). |
+| `faktisk_no` | Faktisk AS (Norwegian media consortium) | rss + html_scrape | © Faktisk; attribution | NO | Norway; Russia (Arctic), immigration | NORDIS hub member. |
+| `pagella_facta` | Pagella Politica / Facta | rss + html_scrape | © Pagella; non-commercial reuse + credit | IT | Italy; EU institutions, Russia/Ukraine, migration | IDMO hub member. |
+| `demagog_cz_pl` | Demagog Association (PL + CZ) | rss per site | © Demagog; attribution | CZ, PL | PL especially strong on Russian/Belarusian narrative tracking | CEDMO hub member. |
+| `checkfirst` | CheckFirst Oy (Finland) | html_scrape (PDF reports) | © CheckFirst; reports often CC-BY | EN | EU-wide OSINT; Pravda network, GRU IO, election ops | **Analytical / investigative**, not debunks. Store as `source_type: analytical_report`. |
+| `google_factcheck_api` | Google Fact Check Tools | api (`factchecktools.googleapis.com/v1alpha1/claims:search`) | Free with API key; per-publisher license still applies | All ClaimReview langs | Global multi-publisher aggregator | **Backstop** that covers IFCN members without per-publisher integration. |
+
+### License posture — what it implies for the schema
+
+The license heterogeneity has direct schema implications for v0.2.1. The
+`CounterNarrative` model needs to distinguish what we can store:
+
+```python
+class CounterNarrative(BaseModel):
+    # ... fields from earlier in this doc ...
+    body_text_storable: bool          # true if license permits storing full text
+    claim_review_only: bool           # true if we may only store ClaimReview JSON-LD metadata
+    license_label: str                # "EU_REUSE" | "CC_BY_NC" | "COMMERCIAL_WIRE" | "RESTRICTIVE" | ...
+```
+
+For commercial-wire sources (AFP, dpa) and restrictively-licensed
+sources (Maldita, EU DisinfoLab), `claim_review_only=true` and the
+ingest stores `headline + verdict + url + claim_reviewed` only — never
+the body. The UI on Event Detail renders these as "headline + verdict
++ link out" rather than full text. This is the difference between
+shipping a respectable product and getting a takedown.
+
+### Recommended ingestion priority (v0.2.2)
+
+1. **`euvsdisinfo`** — anchors Russia coverage. Per user direction.
+   Largest debunks corpus (19k+), weekly cadence, EU institutional
+   credibility, permissive reuse.
+2. **`edmo_factcheck_repo`** — single-pull aggregator across 15 EU
+   national fact-checkers. Highest coverage-per-integration ratio.
+3. **`google_factcheck_api`** — free, keyed, continuous backstop for
+   IFCN members without direct feeds (AFP, dpa, Pagella, Faktisk,
+   Demagog all covered through this API without separate per-publisher
+   integration).
+4. **`nato_stratcom_coe`** — doctrinally essential for the NATO
+   primary-customer alignment. Provides *analytical context* feeding
+   the narrative-mapping layer (actor attribution, TTPs), not
+   case-by-case rebuttals. Stored as `source_type: analytical_report`.
+5. **`correctiv_faktencheck` + `fullfact`** (tied bundle) — round out
+   DE and EN/UK narrative space at native cadence with RSS available.
+
+Everything below this is best-effort scrape with per-source license
+caveats.
+
+### Wound-down / out of scope
+
+Explicitly **not** to be configured as ingest sources, recorded here
+so future contributors don't re-add them by reflex:
+
+- **US Global Engagement Center (GEC).** Statute lapsed 24 Dec 2024;
+  not reauthorized. Dedicated USG counter-disinfo capability wound
+  down. Out of scope per customer-orientation statement.
+- **State Department GEC Disinfo Cables, `state.gov` counter-disinfo
+  pages.** Sunset alongside GEC. Out of scope.
+- **NATO StratCom COE Robotrolling.** Discontinued Oct 2022; route
+  any expectation to the Virtual Manipulation Brief instead.
+- **Logically Facts (original entity).** Entered pre-pack
+  administration July 2025; assets acquired by Kreatur Ltd; lost
+  TikTok and Meta contracts. **Conditional defer** — re-evaluate
+  when Kreatur publishes a 2026 cadence commitment. Do not anchor
+  any v0.2.2 axis on it.
+- **NewsGuard.** Trust-rating product, not a counter-narrative
+  database. US-anchored commercial vendor; out of scope under the
+  customer framing and not a debunks corpus regardless.
+
+### Sample `config/counter_narrative_sources.yaml`
+
+```yaml
+# v0.2.2: counter-narrative ingest registry. Mirrors sources.yaml shape
+# from v0.1 so the adapter pattern stays consistent.
+
+sources:
+  - name: euvsdisinfo
+    adapter: phase_zero.ingest.counter_narrative_adapters.euvsdisinfo
+    enabled: true
+    organization: EEAS East StratCom Task Force
+    access_method: api
+    license_label: EU_REUSE
+    body_text_storable: true
+    claim_review_only: false
+    cron: "0 6 * * 1"   # weekly Monday 06:00 UTC
+    options:
+      base_url: "https://api.veedoo.io"
+      fallback_dump_url: "https://data.mendeley.com/datasets/euvsdisinfo"
+      user_agent_spoof: true
+    notes: |
+      Primary anchor. Skews Russia/Ukraine. 19k+ cases as of 2026.
+
+  - name: edmo_factcheck_repo
+    adapter: phase_zero.ingest.counter_narrative_adapters.edmo
+    enabled: true
+    organization: European Digital Media Observatory (EUI)
+    access_method: html_scrape
+    license_label: PER_MEMBER_MIXED
+    body_text_storable: false
+    claim_review_only: true
+    cron: "0 7 * * *"
+    options:
+      hubs:
+        - { name: GADMO,    url: "https://www.gadmo.eu" }
+        - { name: DE_FACTO, url: "https://defacto-observatoire.fr" }
+        - { name: IDMO,     url: "https://www.idmo.it" }
+        # ... 12 more hubs ...
+
+  # Commercial-wire example — ClaimReview metadata only
+  - name: afp_factcheck
+    adapter: phase_zero.ingest.counter_narrative_adapters.afp_factcheck
+    enabled: false       # off by default until license posture confirmed per deployment
+    organization: Agence France-Presse
+    access_method: rss
+    license_label: COMMERCIAL_WIRE
+    body_text_storable: false
+    claim_review_only: true
+    cron: "0 */3 * * *"
+    options:
+      feeds_by_lang:
+        en: "https://factcheck.afp.com/list/all/en/rss.xml"
+        fr: "https://factuel.afp.com/rss.xml"
+      # Body text licensed via AFP wire subscription;
+      # ingest stores headline + verdict + URL + ClaimReview JSON-LD only.
+
+  # NATO StratCom COE — analytical, not debunks
+  - name: nato_stratcom_coe
+    adapter: phase_zero.ingest.counter_narrative_adapters.stratcom_coe
+    enabled: true
+    organization: NATO Strategic Communications Centre of Excellence (Riga)
+    access_method: html_scrape
+    license_label: NATO_COE_NONCOMMERCIAL
+    body_text_storable: true
+    claim_review_only: false
+    source_type: analytical_report   # not stored as CounterNarrative; feeds narrative context
+    cron: "0 8 * * 2"
+    options:
+      publications_url: "https://stratcomcoe.org/publications"
+```
+
+### Open gaps from source-landscape research
+
+- **EUvsDisinfo API documentation.** `api.veedoo.io` confirmed live but
+  not officially documented by EEAS. Risk: rate limits, undocumented
+  schema breaks. Mitigation: weekly Mendeley/Kaggle/data.europa.eu
+  snapshot mirror as fallback adapter path.
+- **Full EDMO hub roster.** EDMO's own hubs page doesn't enumerate
+  all 15. Need a one-time manual sweep before populating
+  `edmo_hubs_meta` with stable URLs and (where available) RSS endpoints.
+- **EEAS West Balkans + South Task Force surfaces.** May have no
+  public deliverables beyond the annual FIMI Threat Report. Verify
+  before sprint planning.
+- **AFP / dpa per-language RSS endpoints.** Likely exist but not
+  confirmed in this research pass — verify on a development workstation.
+- **Per-publisher CC-vs-commercial license status for Maldita,
+  Pagella, Faktisk, Demagog, dpa.** Legal-review pass required before
+  any body-text storage. v0.2.2 ships with `body_text_storable=false`
+  as the safe default for these.
+- **CORRECTIV ClaimReview deprecation monitor.** Add a CI check that
+  alerts if `correctiv.org/faktencheck/*` ClaimReview emission drops
+  below threshold — silent degradation otherwise.
+- **Logically/Kreatur 2026 cadence.** Defer integration decision until
+  Kreatur publishes a public roadmap. Tracked as a watch-item, not a
+  v0.2.2 work-item.
 
 ---
 
