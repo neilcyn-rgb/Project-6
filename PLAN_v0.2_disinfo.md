@@ -1,9 +1,18 @@
 # v0.2 Design Addendum — Disinformation Impact & Cognitive-Warfare Layer
 
-**Status:** Design draft, awaiting review.
+**Status:** Open questions resolved; ready for v0.2.1 schema implementation.
 **Depends on:** v0.1 walking skeleton (PR #1: `v0.1-walking-skeleton`).
 **Source:** EU DisinfoLab, *Decoding Disinformation Impact: Frameworks and Indicators — A Comparative Study* (30 Sept 2025).
 <https://www.disinfo.eu/publications/decoding-disinformation-impact-frameworks-and-indicators-a-comparative-study/>
+
+**Customer orientation:** This product is being built primarily for **NATO**
+(specifically NATO StratCom COE-aligned use cases) and secondarily for the
+**EU** (EEAS / EUvsDisinfo / EDMO). It is not primarily a USG product. As of
+late 2024 the US Global Engagement Center was not reauthorized and dedicated
+USG counter-disinformation capability has been wound down; the live
+operational customer base for this kind of tool now sits in NATO and EU
+institutions. Design choices below favor broad relevance to those customers
+over USG-specific framings.
 
 ---
 
@@ -96,8 +105,10 @@ harm_dimensions: HarmDimensions         # see below
 amplifier_mix: list[AmplifierRef]       # who's pushing this; see new model
 counter_narrative_ids: list[str]        # responses to this narrative
 
-# Cognitive-warfare typology — multi-valued, additive
-cog_war_types: set[CogWarType]
+# Cognitive-warfare typology — THREE parallel frameworks, each multi-valued
+cog_war_bespoke: set[CogWarBespoke]      # our pragmatic typology
+cog_war_nato: set[CogWarNATO]            # NATO StratCom COE alignment
+cog_war_french: set[CogWarFrench]        # French Cognitive Warfare doctrine
 ```
 
 ### New compound types on `Narrative`
@@ -122,15 +133,63 @@ class HarmDimensions(BaseModel):
     freedom_limitation: float = 0.0     # speech-/press-/civil-liberties impact
     public_safety_risk: float = 0.0     # incitement / direct-harm potential
 
-class CogWarType(StrEnum):
+class CogWarBespoke(StrEnum):
+    """Pragmatic typology curated for this product. Default lens."""
     DIVISIVE_FRAMING = "DIVISIVE_FRAMING"
     IDENTITY_TARGETING = "IDENTITY_TARGETING"
     EPISTEMIC_ATTACK = "EPISTEMIC_ATTACK"
     LEGITIMACY_EROSION = "LEGITIMACY_EROSION"
     HISTORICAL_REVISIONISM = "HISTORICAL_REVISIONISM"
-    PREBUNK_TARGET = "PREBUNK_TARGET"        # we anticipate it
-    POSTBUNK_TARGET = "POSTBUNK_TARGET"      # we are responding to it
+    PREBUNK_TARGET = "PREBUNK_TARGET"
+    POSTBUNK_TARGET = "POSTBUNK_TARGET"
+
+
+class CogWarNATO(StrEnum):
+    """NATO StratCom COE alignment.
+
+    Values reflect categories drawn from NATO StratCom COE published work
+    on hostile influence and cognitive warfare (the Centre's reports on
+    Russia's narrative warfare, Hybrid Threats CoE outputs, and emerging
+    NATO Allied Joint Doctrine on cognitive activities). The exact enum
+    values are confirmed during v0.2.1 against the COE's most recent
+    public typology paper; placeholders below are the v0.2 design intent
+    and may be renamed in implementation.
+    """
+    INFORM_AND_INFLUENCE = "INFORM_AND_INFLUENCE"
+    REFLEXIVE_CONTROL = "REFLEXIVE_CONTROL"
+    NARRATIVE_WARFARE = "NARRATIVE_WARFARE"
+    HYBRID_INFLUENCE = "HYBRID_INFLUENCE"
+    PSYCHOLOGICAL_PRESSURE = "PSYCHOLOGICAL_PRESSURE"
+    COGNITIVE_ATTACK_BROAD = "COGNITIVE_ATTACK_BROAD"   # umbrella for unclassified
+
+
+class CogWarFrench(StrEnum):
+    """French Cognitive Warfare doctrine alignment.
+
+    French MoD published its cognitive-warfare framing in *Éléments
+    publics de doctrine militaire de lutte informatique d'influence*
+    (L2I doctrine, 2021) and subsequent CIAE (Cognitive and Influence
+    Activities) elaborations. Values reflect that doctrine's categories.
+    Exact enum values reconfirmed during v0.2.1 against the published
+    L2I doctrine and any successor publications.
+    """
+    L2I_INFLUENCE = "L2I_INFLUENCE"             # Lutte Informatique d'Influence
+    COGNITIVE_DESTABILIZATION = "COGNITIVE_DESTABILIZATION"
+    PERCEPTION_MANIPULATION = "PERCEPTION_MANIPULATION"
+    NARRATIVE_HIJACK = "NARRATIVE_HIJACK"
+    SOCIETAL_FRACTURE = "SOCIETAL_FRACTURE"
+    DECISION_DISRUPTION = "DECISION_DISRUPTION"
 ```
+
+**Multi-framework rationale:** Different customer environments use
+different doctrinal lenses. Storing all three as parallel cross-cuts —
+like DIME-FIL is already done in v0.1 — lets the UI render the typology
+the analyst's institution prefers without forcing a single canonical
+choice. Mapping between frameworks is *not* asserted; each is tagged
+independently from the same underlying text + actor + framing rules.
+The Narrative Impact page renders all three behind a "typology" picker
+defaulting to the customer's preferred framework (configured per
+deployment via `PHASE_ZERO_DEFAULT_COG_WAR_TYPOLOGY=bespoke|nato|french`).
 
 ### `Campaign` — new fields
 
@@ -343,37 +402,57 @@ The dashboard must mirror that honesty:
 
 ---
 
-## Open questions — flag for review
+## Open questions — RESOLVED
 
-1. **Hoax granularity.** Some frameworks (notably the Impact-Risk Index)
-   operate on individual *hoaxes* — discrete false claims — rather than
-   recurring narratives. Do we want a separate `Hoax` object distinct
-   from `Narrative`, where a Hoax is a specific claim and a Narrative is
-   the framing umbrella that contains it? Pro: aligns with IRI and
-   fact-check databases. Con: another object to maintain. **Recommend:**
-   defer to v0.3 unless the IRI mapping demands it earlier.
-2. **Primary scoring framework.** Should the UI surface ONE
-   "headline impact score" (and which framework's), or always show
-   both Breakout Stage and Impact-Risk Score side-by-side? **Recommend:**
-   side-by-side. Picking one early biases analyst attention; the
-   frameworks deliberately measure different things.
-3. **Cognitive-warfare typology authority.** Our `CogWarType` enum is
-   pragmatic-curated, not drawn from a single doctrinal source. Do we
-   align it to NATO StratCom COE's typology? French Mil 2030 Cognitive
-   Warfare doctrine? Or keep it bespoke? **Recommend:** keep bespoke
-   for now, document the choice, revisit when a doctrinal frame becomes
-   load-bearing for a specific analyst.
-4. **Counter-narrative ingestion scope.** Counter-narratives come from
-   diverse sources (fact-checkers like PolitiFact / EUvsDisinfo, official
-   government rebuttals, platform action announcements). Which do we
-   prioritize ingesting in v0.2.2? **Recommend:** EUvsDisinfo (license-
-   reviewed, structured DB), then State Department disinfo pages, then
-   Snopes/PolitiFact. Skip platform-action announcements until social
+1. **Hoax granularity.** **Resolved: defer.** Hoaxes remain implicit under
+   `Narrative` in v0.2. Revisit in v0.3 if downstream mapping to the
+   Impact-Risk Index or to specific fact-check databases requires a
+   finer grain.
+2. **Primary scoring framework.** **Resolved: side-by-side.** The
+   Narrative Impact page renders Breakout Stage and Impact-Risk Score
+   alongside each other; neither is "the" headline. Analysts choose
+   what they care about; we don't bias by collapsing.
+3. **Cognitive-warfare typology authority.** **Resolved: support all
+   three.** Bespoke, NATO StratCom COE, and French Cognitive Warfare
+   doctrine each get their own parallel enum and field on `Narrative`,
+   tagged independently. UI exposes a typology picker; deployments set a
+   default via env. Rationale: NATO is the envisioned primary customer
+   and the product must be broadly relevant — locking to one doctrinal
+   framing would foreclose that.
+4. **Counter-narrative ingestion scope.** **Resolved: EUvsDisinfo
+   first.** The State Department branch is dropped — the Global
+   Engagement Center was not reauthorized (Dec 2024) and dedicated USG
+   counter-disinformation capability has been wound down. Live sources
+   to research and prioritize in v0.2.2: EUvsDisinfo (lead), NATO
+   StratCom COE published products, EEAS rapid-response statements,
+   EDMO and national EU fact-checking consortia. Snopes/PolitiFact as
+   tertiary; platform-action announcements stay deferred until social
    adapters activate.
-5. **`narrative_impact_history` retention.** Daily snapshots for every
-   active narrative = significant storage growth over a year. Do we
-   trim to weekly after 90 days? Compress? **Recommend:** retain daily
-   for 90 days, weekly thereafter, no compression for v0.2.
+5. **`narrative_impact_history` retention.** **Resolved: daily for 90
+   days, weekly thereafter, no compression.** Implemented as a nightly
+   trim job in v0.2.1.
+
+---
+
+## Follow-up research carried into v0.2.1
+
+The typology decision (#3) lands authoritative enum values during
+implementation:
+
+- **NATO StratCom COE typology** — confirm current categories against
+  the COE's most recent public typology paper (likely the *Narrative
+  Warfare* and *Hybrid Threats* report families). Update `CogWarNATO`
+  enum values before merge. Source repository:
+  <https://stratcomcoe.org/publications>
+- **French L2I / CIAE doctrine** — confirm against the publicly-released
+  *Éléments publics de doctrine militaire de lutte informatique
+  d'influence* (2021) and any successor cognitive-warfare doctrine the
+  EMA / DGRIS has issued since. Update `CogWarFrench` enum values
+  before merge.
+- **Counter-narrative source landscape** — short research pass: which
+  EU / national / NATO counter-disinformation databases exist, what's
+  their license, what's their API/feed format. Output: a curated
+  source list for `config/counter_narrative_sources.yaml` in v0.2.2.
 
 ---
 
