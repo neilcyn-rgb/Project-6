@@ -105,11 +105,25 @@ harm_dimensions: HarmDimensions         # see below
 amplifier_mix: list[AmplifierRef]       # who's pushing this; see new model
 counter_narrative_ids: list[str]        # responses to this narrative
 
-# Cognitive-warfare typology — THREE parallel frameworks, each multi-valued
+# Multi-framework cognitive-warfare typology — each is multi-valued
 cog_war_bespoke: set[CogWarBespoke]      # our pragmatic typology
-cog_war_nato: set[CogWarNATO]            # NATO StratCom COE alignment
-cog_war_french: set[CogWarFrench]        # French Cognitive Warfare doctrine
+cog_war_nato: set[CogWarNATO]            # NATO ACT + StratCom COE alignment
+french_ili_levers: set[FrenchILILever]   # French CIAE ILI levers
+l2i_finalites: set[L2IFinalite]          # French L2I sub-finalités (axis)
+narrative_posture: NarrativePosture | None   # COE Hybrid Threats Toolkit posture
 ```
+
+**Naming change vs the initial draft:** the French field was originally
+proposed as `cog_war_french`. After confirming published doctrine, the
+French framework does not present a *cognitive-warfare typology* per
+se — it presents **leviers d'action de l'Influence et Lutte
+Informationnelle (ILI)**, the action levers used in influence and
+informational warfare operations, plus a separate set of **finalités**
+within Lutte Informatique d'Influence (L2I). The field is renamed
+`french_ili_levers` to reflect what the doctrine actually defines, with
+a parallel `l2i_finalites` field for the L2I sub-finalité axis. The UI
+labels this group "French ILI levers (CIAE)" — not "French cognitive
+warfare types" — for honesty.
 
 ### New compound types on `Narrative`
 
@@ -145,51 +159,114 @@ class CogWarBespoke(StrEnum):
 
 
 class CogWarNATO(StrEnum):
-    """NATO StratCom COE alignment.
+    """NATO ACT + StratCom COE-aligned cognitive-warfare typology.
 
-    Values reflect categories drawn from NATO StratCom COE published work
-    on hostile influence and cognitive warfare (the Centre's reports on
-    Russia's narrative warfare, Hybrid Threats CoE outputs, and emerging
-    NATO Allied Joint Doctrine on cognitive activities). The exact enum
-    values are confirmed during v0.2.1 against the COE's most recent
-    public typology paper; placeholders below are the v0.2 design intent
-    and may be renamed in implementation.
+    Composed of two groups, both cited to public NATO sources:
+
+    A. The five "intended effects" of cognitive warfare from the NATO
+       Allied Command Transformation (ACT) Cognitive Warfare
+       exploratory concept (Claverie & du Cluzel, 2022; corroborated by
+       peer-reviewed analysis in Hung & Hung 2024).
+    B. Two NATO HQ-named activity categories from the Oct 2024 official
+       text on counter-information threats: FIMI and gendered
+       disinformation.
+    C. Three "hostile narrative" buckets from the NATO StratCom COE
+       *Strategic Communications Hybrid Threats Toolkit* (2021).
+
+    A fourth StratCom COE narrative bucket (likely "Security") is
+    suspected but not directly verifiable from extractable sources;
+    flagged in open gaps below. Add it in implementation if the
+    Toolkit PDF can be parsed and confirms it.
     """
-    INFORM_AND_INFLUENCE = "INFORM_AND_INFLUENCE"
-    REFLEXIVE_CONTROL = "REFLEXIVE_CONTROL"
-    NARRATIVE_WARFARE = "NARRATIVE_WARFARE"
-    HYBRID_INFLUENCE = "HYBRID_INFLUENCE"
-    PSYCHOLOGICAL_PRESSURE = "PSYCHOLOGICAL_PRESSURE"
-    COGNITIVE_ATTACK_BROAD = "COGNITIVE_ATTACK_BROAD"   # umbrella for unclassified
+    # (A) NATO ACT five intended effects
+    IMPEDE_DECISION_MAKING = "IMPEDE_DECISION_MAKING"
+    DIVIDE_AND_POLARIZE = "DIVIDE_AND_POLARIZE"
+    WEAPONIZE_IDENTITY = "WEAPONIZE_IDENTITY"
+    WEAPONIZE_NARRATIVES = "WEAPONIZE_NARRATIVES"
+    IMPACT_WILL_TO_FIGHT = "IMPACT_WILL_TO_FIGHT"
+    # (B) NATO HQ named categories
+    FIMI = "FIMI"                                       # Foreign Information Manipulation & Interference
+    GENDERED_DISINFORMATION = "GENDERED_DISINFORMATION"
+    # (C) StratCom COE Hybrid Threats Toolkit narrative buckets
+    HOSTILE_NARRATIVE_GOVERNANCE = "HOSTILE_NARRATIVE_GOVERNANCE"
+    HOSTILE_NARRATIVE_IDENTITY = "HOSTILE_NARRATIVE_IDENTITY"
+    HOSTILE_NARRATIVE_ECONOMICS = "HOSTILE_NARRATIVE_ECONOMICS"
 
 
-class CogWarFrench(StrEnum):
-    """French Cognitive Warfare doctrine alignment.
+class NarrativePosture(StrEnum):
+    """Companion field — from StratCom COE Hybrid Threats Toolkit (2021).
 
-    French MoD published its cognitive-warfare framing in *Éléments
-    publics de doctrine militaire de lutte informatique d'influence*
-    (L2I doctrine, 2021) and subsequent CIAE (Cognitive and Influence
-    Activities) elaborations. Values reflect that doctrine's categories.
-    Exact enum values reconfirmed during v0.2.1 against the published
-    L2I doctrine and any successor publications.
+    A narrative's *posture* is independent of its *type*; the Toolkit
+    catalogs three. Modeled as a separate single-valued field rather
+    than mixed into `CogWarNATO`.
     """
-    L2I_INFLUENCE = "L2I_INFLUENCE"             # Lutte Informatique d'Influence
-    COGNITIVE_DESTABILIZATION = "COGNITIVE_DESTABILIZATION"
-    PERCEPTION_MANIPULATION = "PERCEPTION_MANIPULATION"
-    NARRATIVE_HIJACK = "NARRATIVE_HIJACK"
-    SOCIETAL_FRACTURE = "SOCIETAL_FRACTURE"
-    DECISION_DISRUPTION = "DECISION_DISRUPTION"
+    COERCIVE_DELEGITIMIZING = "COERCIVE_DELEGITIMIZING"
+    POSITIVE_LEGITIMACY_CLAIMING = "POSITIVE_LEGITIMACY_CLAIMING"
+    NEUTRAL_PLAUSIBLE_DENIABILITY = "NEUTRAL_PLAUSIBLE_DENIABILITY"
+
+
+class FrenchILILever(StrEnum):
+    """French CIAE — leviers d'action of Influence et Lutte Informationnelle.
+
+    Values taken directly from the Armée de Terre / CIAE
+    (Commandement des Actions dans le Champ Informationnel et
+    Environnemental) public page, which is the current authoritative
+    French presentation of ILI doctrine. These supersede the 2021
+    L2I-only doctrinal framing.
+
+    Note: the French doctrine does not present these as a "cognitive
+    warfare typology." It presents them as the seven *leviers d'action*
+    available to French forces in the informational and environmental
+    domain. UI label: "French ILI levers (CIAE)" — not "French cognitive
+    warfare types" — for honesty.
+    """
+    PSYOPS = "PSYOPS"                                    # Opérations psychologiques
+    L2I = "L2I"                                          # Lutte Informatique d'Influence
+    COMOPS = "COMOPS"                                    # Communication opérationnelle
+    CIMIC = "CIMIC"                                      # Coopération civilo-militaire
+    ASEI = "ASEI"                                        # Actions spéciales d'environnement et d'influence
+    KLE_LLE = "KLE_LLE"                                  # Key / Local Leader Engagement
+    PPP_PRESENCE_POSTURE_PROFILE = "PPP_PRESENCE_POSTURE_PROFILE"
+
+
+class L2IFinalite(StrEnum):
+    """L2I sub-finalité — from the 2021 MinArm public L2I doctrine.
+
+    A second axis specifically for events tagged with `FrenchILILever.L2I`.
+    """
+    DETECTER_CARACTERISER = "DETECTER_CARACTERISER"      # detect + characterise informational attacks
+    RENSEIGNEMENT = "RENSEIGNEMENT"                      # informational intelligence
+    CONTRER = "CONTRER"                                  # counter operations
+    VALORISER_AFFAIBLIR = "VALORISER_AFFAIBLIR"          # valorise own / weaken adversary
 ```
 
 **Multi-framework rationale:** Different customer environments use
-different doctrinal lenses. Storing all three as parallel cross-cuts —
-like DIME-FIL is already done in v0.1 — lets the UI render the typology
-the analyst's institution prefers without forcing a single canonical
-choice. Mapping between frameworks is *not* asserted; each is tagged
+different doctrinal lenses. Storing each as parallel cross-cuts — like
+DIME-FIL is already done in v0.1 — lets the UI render the typology the
+analyst's institution prefers without forcing a single canonical choice.
+Mapping between frameworks is *not* asserted; each is tagged
 independently from the same underlying text + actor + framing rules.
-The Narrative Impact page renders all three behind a "typology" picker
-defaulting to the customer's preferred framework (configured per
+The Narrative Impact page renders all of them behind a "typology"
+picker defaulting to the customer's preferred framework (configured per
 deployment via `PHASE_ZERO_DEFAULT_COG_WAR_TYPOLOGY=bespoke|nato|french`).
+
+**Citation confidence (per Agent A research pass):**
+- `CogWarBespoke` — pragmatic, ours.
+- `CogWarNATO` items 1-5 (the five intended effects) — **HIGH** confidence;
+  directly cited from NATO ACT Cognitive Warfare concept (Claverie & du
+  Cluzel 2022) and corroborated in peer-reviewed analysis.
+- `CogWarNATO` items 6-7 (FIMI, gendered disinfo) — **HIGH**; named in
+  NATO HQ's Oct 2024 counter-information-threats text.
+- `CogWarNATO` items 8-10 (StratCom COE narrative buckets) — **MEDIUM**;
+  three confirmed via secondary corroboration, source PDF was binary and
+  not directly parseable. A fourth bucket (likely "Security") may exist
+  and is flagged as an open gap.
+- `FrenchILILever` — **HIGH**; taken verbatim from the current Armée de
+  Terre / CIAE public page, with L2I additionally backed by the 2021
+  MinArm public doctrine.
+
+Sources cited inline in the enum docstrings; full URLs in the
+"Follow-up research" section below.
 
 ### `Campaign` — new fields
 
@@ -434,25 +511,65 @@ The dashboard must mirror that honesty:
 
 ---
 
-## Follow-up research carried into v0.2.1
+## Sources pinned for the typology enums
 
-The typology decision (#3) lands authoritative enum values during
-implementation:
+Cited verbatim in the enum docstrings; consolidated here for review.
 
-- **NATO StratCom COE typology** — confirm current categories against
-  the COE's most recent public typology paper (likely the *Narrative
-  Warfare* and *Hybrid Threats* report families). Update `CogWarNATO`
-  enum values before merge. Source repository:
-  <https://stratcomcoe.org/publications>
-- **French L2I / CIAE doctrine** — confirm against the publicly-released
-  *Éléments publics de doctrine militaire de lutte informatique
-  d'influence* (2021) and any successor cognitive-warfare doctrine the
-  EMA / DGRIS has issued since. Update `CogWarFrench` enum values
-  before merge.
-- **Counter-narrative source landscape** — short research pass: which
-  EU / national / NATO counter-disinformation databases exist, what's
-  their license, what's their API/feed format. Output: a curated
-  source list for `config/counter_narrative_sources.yaml` in v0.2.2.
+**NATO ACT cognitive-warfare concept (items 1-5 of `CogWarNATO`)**
+- Claverie, B. & du Cluzel, F. (2022). *Cognitive Warfare: The Future
+  of Cognitive Dominance.* NATO ACT Innovation Hub. PDF:
+  <https://innovationhub-act.org/wp-content/uploads/2023/12/CW-article-Claverie-du-Cluzel-final_0.pdf>
+- Hung, T. C. & Hung, T. W. (2024). *NATO's Cognitive Warfare: A
+  Conceptual Analysis.* Frontiers in Big Data.
+  <https://www.frontiersin.org/journals/big-data/articles/10.3389/fdata.2024.1452129/full>
+
+**NATO HQ named categories (items 6-7 of `CogWarNATO`)**
+- NATO HQ (Oct 2024). *NATO's approach to counter information threats.*
+  <https://www.nato.int/cps/en/natohq/official_texts_231905.htm>
+
+**NATO StratCom COE Hybrid Threats Toolkit (items 8-10 of `CogWarNATO`
+and `NarrativePosture`)**
+- *Strategic Communications Hybrid Threats Toolkit.* Riga: NATO StratCom
+  COE, 2021.
+  <https://stratcomcoe.org/publications/download/Strategic-Communications-Hybrid-Threats-Toolkit.pdf>
+
+**French CIAE / Armée de Terre — leviers d'action ILI**
+- *Influence et lutte informationnelle.* Armée de Terre / CIAE.
+  <https://www.terre.defense.gouv.fr/ciae/influence-lutte-informationnelle>
+
+**French L2I doctrine**
+- Ministère des Armées (Oct 2021). *Éléments publics de doctrine
+  militaire de lutte informatique d'influence (L2I).*
+  <https://www.defense.gouv.fr/sites/default/files/ema/doctrine_de_lutte_informatique_dinfluence_l2i.pdf>
+- COMCYBER. *La lutte informatique d'influence (L2I).*
+  <https://www.defense.gouv.fr/comcyber/nos-operations/lutte-informatique-dinfluence-l2i>
+
+## Open gaps from typology research
+
+- **StratCom COE Hybrid Threats Toolkit — fourth narrative bucket.**
+  Three buckets (Governance, Identity, Economics) are confirmed; the
+  Toolkit likely defines a fourth (most plausibly "Security," possibly
+  also "History/Memory" or "Environment"). PDF is not directly
+  parseable via WebFetch; download + OCR locally and update the enum if
+  confirmed.
+- **NATO ACT Cognitive Warfare final concept.** The 2022 Claverie & du
+  Cluzel paper is *exploratory*. A NATO ACT *final* concept document
+  may have been released in 2024-2025; if so, it may rename or
+  restructure the five intended effects. Verify before merging v0.2.1.
+- **NATO Allied Joint Doctrine on cognitive activities.** No public
+  version surfaced; likely NATO-restricted. The unclassified enum is
+  whatever survives in public StratCom COE / ACT outputs.
+- **French CICDE concept document on the informational *champ*** —
+  referenced by National Assembly report N°1661; no clean public PDF.
+- **DISARM / STIX TTP catalogue.** EEAS publishes FIMI threat reports
+  using DISARM TTPs (procedure-level). A separate procedure-level enum
+  may make sense as a v0.2.2 addition for *Campaigns* — distinct from
+  the *Narrative*-level cognitive-warfare typology this section covers.
+
+## Counter-narrative source landscape
+
+*Research pass in progress (Agent B). Findings populate this section
+in a follow-up commit, ahead of v0.2.2 implementation.*
 
 ---
 
