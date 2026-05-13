@@ -58,3 +58,6 @@ Thumbs.db
 
 # Docker
 *.pid
+
+# Local reading material — copyrighted reference papers, not redistributable
+/Lightreading/

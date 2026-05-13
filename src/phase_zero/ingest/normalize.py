@@ -17,12 +17,6 @@ from __future__ import annotations
 from typing import Any
 
 from phase_zero.core.confidence import score as confidence_score
-from phase_zero.core.dime_fil import assign as dime_fil_assign
-from phase_zero.core.narratives import (
-    apply_stance,
-    keyword_match as narrative_keyword_match,
-    load_seed_narratives,
-)
 from phase_zero.core.campaigns import link_event_to_seed_campaigns
 from phase_zero.core.schema import (
     ActorAlignment,
@@ -35,6 +29,7 @@ from phase_zero.core.schema import (
 from phase_zero.core.taxonomy import EventCategory, cameo_for, cameo_quad, category_for
 from phase_zero.core.theaters import Theater, by_country, by_lat_lon
 from phase_zero.core.time import now_utc
+from phase_zero.ingest import dime_fil_tag, narrative_tag
 from phase_zero.ingest.base import ParsedItem
 from phase_zero.ingest.dedup import hash_inputs
 from phase_zero.ingest.geocode import GeoResult, OfflineGazetteerGeocoder
@@ -110,6 +105,12 @@ def normalize(
         t = by_lat_lon(geo_result.lat, geo_result.lon)
         if t:
             theater = t
+    else:
+        # Last resort: primary actor's home theater. An event with no geo
+        # signal but a known actor still belongs in that actor's AOR.
+        by_actor = by_country(item.actor_primary_iso3)
+        if by_actor:
+            theater = by_actor
 
     # 4. Subcategory
     subcategory = item.suggested_subcategory or _infer_subcategory(item)
@@ -121,7 +122,7 @@ def normalize(
 
     # 5. DIME-FIL
     text_for_rules = " ".join(filter(None, [item.headline, item.summary, translated_summary]))
-    dime_fil = dime_fil_assign(subcategory, text_for_rules)
+    dime_fil = dime_fil_tag.tag(subcategory, text_for_rules)
 
     # 6. Dedup hash
     event_dt = item.published_at or now_utc()
@@ -137,10 +138,8 @@ def normalize(
     )
 
     # 7. Narrative tagging
-    narratives = load_seed_narratives()
     text_for_narrative = " ".join(filter(None, [item.headline, item.summary, translated_summary]))
-    raw_links = narrative_keyword_match(text_for_narrative, narratives=narratives)
-    narrative_links = apply_stance(raw_links, item.actor_primary_iso3, narratives=narratives)
+    narrative_links = narrative_tag.tag(text_for_narrative, item.actor_primary_iso3)
 
     # 8. Seed campaigns
     matched_narrative_ids = [l.narrative_id for l in narrative_links]

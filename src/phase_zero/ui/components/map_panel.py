@@ -6,40 +6,23 @@ mechanical (only this file changes; everything upstream stays the same).
 from __future__ import annotations
 
 import json
+from collections.abc import Iterable
 from pathlib import Path
-from typing import Iterable
 
 import folium
 import streamlit as st
 from streamlit_folium import st_folium
 
 from phase_zero.core.config import geo_path
-from phase_zero.core.schema import IndicatorEvent
-from phase_zero.core.theaters import Theater
-
-
-# Theater color hints (matches config/theaters.yaml).
-_THEATER_COLORS = {
-    "EUCOM": "#1f77b4",
-    "AFRICOM": "#8c564b",
-    "CENTCOM": "#d62728",
-    "INDOPACOM": "#2ca02c",
-    "NORTHCOM": "#9467bd",
-    "SOUTHCOM": "#ff7f0e",
-}
-
-_ALIGNMENT_COLORS = {
-    "US_ALLIED": "#1f77b4",
-    "ADVERSARY": "#d62728",
-    "PARTNER": "#2ca02c",
-    "NEUTRAL": "#7f7f7f",
-    "NONSTATE": "#ff7f0e",
-}
+from phase_zero.core.schema import IndicatorEvent, PostureFact
+from phase_zero.ui.components import dime_fil_chips, posture_layer
+from phase_zero.ui.theme import ALIGNMENT_COLORS, THEATER_COLORS, html_escape
 
 
 def render(
     events: Iterable[IndicatorEvent],
     *,
+    posture_facts: Iterable[PostureFact] | None = None,
     height: int = 600,
     show_aor_overlay: bool = True,
 ) -> dict | None:
@@ -54,7 +37,7 @@ def render(
     for ev in events_list:
         if ev.lat is None or ev.lon is None:
             continue
-        color = _ALIGNMENT_COLORS.get(ev.actor_alignment.value, "#7f7f7f")
+        color = ALIGNMENT_COLORS.get(ev.actor_alignment.value, "#7f7f7f")
         popup = folium.Popup(
             html=_popup_html(ev),
             max_width=420,
@@ -69,8 +52,16 @@ def render(
             tooltip=ev.headline[:120],
         ).add_to(cluster)
 
+    if posture_facts is not None:
+        posture_layer.add_to(fmap, posture_facts)
+
     folium.LayerControl().add_to(fmap)
-    return st_folium(fmap, height=height, use_container_width=True, returned_objects=["last_object_clicked"])
+    return st_folium(
+        fmap,
+        height=height,
+        use_container_width=True,
+        returned_objects=["last_object_clicked"],
+    )
 
 
 def _add_aor_overlay(fmap: folium.Map) -> None:
@@ -86,8 +77,8 @@ def _add_aor_overlay(fmap: folium.Map) -> None:
         def _style(feat):
             theater = (feat.get("properties") or {}).get("theater") or "GLOBAL"
             return {
-                "fillColor": _THEATER_COLORS.get(theater, "#cccccc"),
-                "color": _THEATER_COLORS.get(theater, "#aaaaaa"),
+                "fillColor": THEATER_COLORS.get(theater, "#cccccc"),
+                "color": THEATER_COLORS.get(theater, "#aaaaaa"),
                 "weight": 1,
                 "fillOpacity": 0.08,
             }
@@ -101,29 +92,21 @@ def _add_aor_overlay(fmap: folium.Map) -> None:
 
 
 def _popup_html(ev: IndicatorEvent) -> str:
-    chips = ", ".join(sorted(x.value for x in ev.dime_fil)) or "—"
+    chip_row = dime_fil_chips.as_html(ev.dime_fil) or "—"
     nids = ", ".join(l.narrative_id for l in ev.narrative_links) or "—"
     src_links = "<br>".join(
-        f'<a href="{s.url}" target="_blank">{s.name}</a> · {s.tier.value}' if s.url
-        else f"{s.name} · {s.tier.value}"
+        f'<a href="{html_escape(s.url)}" target="_blank">{html_escape(s.name)}</a> · {s.tier.value}'
+        if s.url
+        else f"{html_escape(s.name)} · {s.tier.value}"
         for s in ev.sources
     )
     return (
-        f"<b>{_html_escape(ev.headline)}</b><br>"
+        f"<b>{html_escape(ev.headline)}</b><br>"
         f"<i>{ev.datetime_event.strftime('%Y-%m-%d')}</i> · "
         f"<code>{ev.event_subcategory}</code> · {ev.theater.value}<br>"
-        f"<small><b>Actor:</b> {ev.actor_primary.canonical_id} "
+        f"<small><b>Actor:</b> {html_escape(ev.actor_primary.canonical_id)} "
         f"({ev.actor_alignment.value})</small><br>"
-        f"<small><b>DIME-FIL:</b> {chips}</small><br>"
-        f"<small><b>Narratives:</b> {nids}</small><br>"
+        f"<small><b>DIME-FIL:</b></small> {chip_row}<br>"
+        f"<small><b>Narratives:</b> {html_escape(nids)}</small><br>"
         f"<hr><small>{src_links}</small>"
-    )
-
-
-def _html_escape(s: str) -> str:
-    return (
-        s.replace("&", "&amp;")
-        .replace("<", "&lt;")
-        .replace(">", "&gt;")
-        .replace('"', "&quot;")
     )

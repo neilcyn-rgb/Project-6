@@ -64,6 +64,67 @@ class NarrativeStance(StrEnum):
     NEUTRAL = "NEUTRAL"
 
 
+class BendManeuver(StrEnum):
+    """Communication-objective maneuvers from Carley 2020 (BEND framework).
+
+    Sixteen maneuvers split across two axes:
+      - **Narrative** (what is being said): Engage / Explain / Excite / Enhance
+        (positive) and Dismiss / Distort / Dismay / Distract (negative).
+      - **Network** (who is talking to whom): Back / Build / Bridge / Boost
+        (positive) and Neutralize / Nuke / Narrow / Neglect (negative).
+
+    The familiar "4 Ds" (distract/distort/dismay/disrupt) are a subset of
+    BEND's negative-narrative quadrant. Most influence campaigns combine
+    positive and negative maneuvers — labeling only the negative half
+    misses how communities are built up to be manipulated.
+    """
+
+    # Narrative — positive
+    ENGAGE = "ENGAGE"
+    EXPLAIN = "EXPLAIN"
+    EXCITE = "EXCITE"
+    ENHANCE = "ENHANCE"
+    # Narrative — negative
+    DISMISS = "DISMISS"
+    DISTORT = "DISTORT"
+    DISMAY = "DISMAY"
+    DISTRACT = "DISTRACT"
+    # Network — positive
+    BACK = "BACK"
+    BUILD = "BUILD"
+    BRIDGE = "BRIDGE"
+    BOOST = "BOOST"
+    # Network — negative
+    NEUTRALIZE = "NEUTRALIZE"
+    NUKE = "NUKE"
+    NARROW = "NARROW"
+    NEGLECT = "NEGLECT"
+
+
+class ActorType(StrEnum):
+    """Actor sophistication beyond state/non-state.
+
+    Drawn from Carley 2020. The taxonomy matters because the same content
+    sent by a state news agency, a bot, and a celebrity has very
+    different propagation dynamics and corroboration value.
+
+    SUPER_FRIEND = high reciprocated-tie count; SUPER_SPREADER = high
+    one-way reach (large follower count). UNKNOWN is the default until
+    classification confirms a type.
+    """
+
+    HUMAN = "HUMAN"
+    BOT = "BOT"
+    TROLL = "TROLL"
+    CYBORG = "CYBORG"
+    NEWS_AGENCY = "NEWS_AGENCY"
+    GOVERNMENT = "GOVERNMENT"
+    CELEBRITY = "CELEBRITY"
+    SUPER_FRIEND = "SUPER_FRIEND"
+    SUPER_SPREADER = "SUPER_SPREADER"
+    UNKNOWN = "UNKNOWN"
+
+
 class NarrativeSourceStatus(StrEnum):
     SEED = "SEED"
     DERIVED = "DERIVED"
@@ -96,6 +157,10 @@ class ActorRef(BaseModel):
     name: str
     iso3: str | None = None
     is_nonstate: bool = False
+    # Classification beyond state/non-state. Optional; v0.1 leaves this
+    # at UNKNOWN unless an adapter or analyst sets it explicitly. Drives
+    # how heavily we weight a source in corroboration logic.
+    actor_type: ActorType = ActorType.UNKNOWN
 
 
 class SourceRef(BaseModel):
@@ -118,6 +183,10 @@ class NarrativeLink(BaseModel):
     stance: NarrativeStance = NarrativeStance.NEUTRAL
     confidence: float = 0.5
     matched_pass: str = "keyword"
+    # BEND maneuver this event represents toward the narrative. Optional
+    # — v0.1 doesn't classify; the field exists so v0.2+ tagging can
+    # populate it without a schema bump.
+    bend_maneuver: BendManeuver | None = None
 
 
 class Entity(BaseModel):
@@ -187,7 +256,14 @@ class IndicatorEvent(BaseModel):
     campaign_ids: list[str] = Field(default_factory=list)
 
     confidence: float = 0.5
+    # Total sources attached to this event — bumps every time a duplicate
+    # is ingested. Raw count; can over-count when one upstream story is
+    # republished or amplified across many outlets.
     corroboration_count: int = 1
+    # Distinct-named sources attached — closer to "independent witnesses"
+    # in the Carley 2020 sense. Same source republishing under multiple
+    # platforms counts once.
+    corroboration_independent_count: int = 1
     tags: list[str] = Field(default_factory=list)
 
 

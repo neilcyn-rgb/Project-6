@@ -25,6 +25,18 @@ Realistic v0.1 timeline given the scope: **3–4 weeks of focused work**. The na
 
 ---
 
+## Theoretical Foundation
+
+Narrative + Campaign as first-class objects is not an arbitrary design choice — it tracks the framing in Carley, K. M. (2020). *Social cybersecurity: an emerging science.* Computational and Mathematical Organization Theory, 26, 365–381. See `docs/social_cybersecurity.md` for the project-specific summary. Three load-bearing takeaways:
+
+- **Network maneuvers belong alongside narrative maneuvers.** Influence campaigns build the audience that the message later exploits. Treating Campaigns as bundles of `events + narratives` (rather than as event sequences) honors that.
+- **The "4 Ds" (distract/distort/dismay/disrupt) are a subset of a 16-maneuver BEND taxonomy.** v0.1 ships the `BendManeuver` enum on `NarrativeLink` (default `None`); BEND classification lands in v0.2 alongside the embedding pass.
+- **Independent corroboration ≠ raw source count.** When the same upstream story is republished across many platforms, the raw `corroboration_count` bumps each time but `corroboration_independent_count` counts each distinct source-name once. Both are stored; the UI prefers the independent count when judging confidence.
+
+This also justifies the project's analyst-confirmation discipline: campaigns require approval before showing as `CONFIRMED`, narratives distinguish `SEED` from `DERIVED`, and posture facts label themselves as "open-source-observed" rather than ground truth. AI is a force multiplier, not the driver.
+
+---
+
 ## Architectural Rule
 
 `core/`, `ingest/`, `storage/`, `services/` know nothing about Streamlit. `ui/` imports `services/`. Every external concern (Storage, Auth, Secrets, Geocoder, Translator, Imagery, MapTiles, EmbeddingModel) is behind a Protocol selected by config. If Streamlit is later replaced with FastAPI+React for a hardened deploy, only `ui/` and the auth provider change.

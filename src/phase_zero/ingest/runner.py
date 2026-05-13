@@ -20,9 +20,9 @@ from typing import Any
 
 import structlog
 
-from phase_zero.core.posture import derive_facts
 from phase_zero.core.time import now_utc
 from phase_zero.ingest import dlq
+from phase_zero.ingest.posture_derive import derive as derive_facts
 from phase_zero.ingest.geocode import build_geocoder
 from phase_zero.ingest.normalize import normalize as normalize_item
 from phase_zero.ingest.registry import (
