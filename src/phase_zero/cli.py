@@ -31,15 +31,48 @@ app = typer.Typer(help="Phase Zero indications & narrative-mapping CLI", no_args
 
 @app.command()
 def migrate() -> None:
-    """Create the schema (v0.1: direct DDL; v0.2 switches to Alembic)."""
+    """Apply schema migrations.
+
+    Postgres runs through Alembic (`alembic upgrade head`); DuckDB still
+    uses `Repository.create_all()` because Alembic against the in-process
+    DuckDB path adds friction without value.
+    """
+    import os
+
+    backend = os.environ.get("PHASE_ZERO_STORAGE", "postgres").lower()
+
+    if backend == "postgres":
+        from pathlib import Path
+
+        from alembic import command
+        from alembic.config import Config
+
+        # alembic.ini lives at the project root; walk up from this file.
+        here = Path(__file__).resolve()
+        ini_path: Path | None = None
+        for parent in here.parents:
+            candidate = parent / "alembic.ini"
+            if candidate.is_file():
+                ini_path = candidate
+                break
+        if ini_path is None:
+            typer.echo("alembic.ini not found", err=True)
+            raise typer.Exit(1)
+
+        cfg = Config(str(ini_path))
+        command.upgrade(cfg, "head")
+        typer.echo("ok: alembic upgrade head applied")
+        return
+
+    # DuckDB and any other in-process backend.
     from phase_zero.storage.base import build_repository
     repo = build_repository()
     create_all = getattr(repo, "create_all", None)
     if create_all is None:
-        typer.echo("repository does not implement create_all()", err=True)
+        typer.echo(f"{backend} repository does not implement create_all()", err=True)
         raise typer.Exit(1)
     create_all()
-    typer.echo("ok: schema created")
+    typer.echo(f"ok: {backend} schema created via create_all()")
 
 
 @app.command()
@@ -161,11 +194,8 @@ def narrative_tag(limit: int = typer.Option(5000, "--limit")) -> None:
     narratives have UUIDs that survive renames. For now, prefer adding a
     new seed `narrative_id` over renaming an old one.
     """
-    from phase_zero.core.narratives import (
-        apply_stance,
-        keyword_match as _keyword_match,
-        load_seed_narratives,
-    )
+    from phase_zero.core.narratives import load_seed_narratives
+    from phase_zero.ingest.narrative_tag import tag_event
     from phase_zero.services.events import EventQuery, search
     from phase_zero.storage.base import build_repository
 
@@ -174,15 +204,8 @@ def narrative_tag(limit: int = typer.Option(5000, "--limit")) -> None:
     events = search(repo, EventQuery(days=3650, limit=limit))
     added = 0
     for ev in events:
-        text = " ".join(filter(None, [ev.headline, ev.summary, ev.translated_summary]))
         existing_ids = {l.narrative_id for l in ev.narrative_links}
-        new_links = _keyword_match(text, narratives=narratives)
-        new_links = apply_stance(
-            new_links,
-            ev.actor_primary.iso3 or ev.actor_primary.canonical_id,
-            narratives=narratives,
-        )
-        for link in new_links:
+        for link in tag_event(ev, narratives=narratives):
             if link.narrative_id in existing_ids:
                 continue
             repo.link_event_to_narrative(str(ev.event_id), link)
@@ -193,14 +216,14 @@ def narrative_tag(limit: int = typer.Option(5000, "--limit")) -> None:
 @app.command("posture-rebuild")
 def posture_rebuild() -> None:
     """Re-derive posture facts from stored events (bitemporal-safe)."""
-    from phase_zero.core.posture import derive_facts
+    from phase_zero.ingest.posture_derive import derive
     from phase_zero.services.events import EventQuery, search
     from phase_zero.storage.base import build_repository
     repo = build_repository()
     events = search(repo, EventQuery(days=365, limit=100_000))
     n = 0
     for ev in events:
-        for fact in derive_facts(ev):
+        for fact in derive(ev):
             repo.record_posture_fact(fact)
             n += 1
     typer.echo(f"ok: rebuilt {n} posture facts from {len(events)} events")

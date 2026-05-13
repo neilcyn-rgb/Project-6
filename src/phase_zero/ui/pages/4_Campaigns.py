@@ -12,6 +12,7 @@ from phase_zero.core.schema import CampaignSourceStatus
 from phase_zero.services.campaigns import list_with_events
 from phase_zero.services.events import EventQuery, search
 from phase_zero.storage.base import build_repository
+from phase_zero.ui.components.campaign_strip import render as render_strip
 
 
 st.set_page_config(layout="wide")
@@ -37,33 +38,12 @@ with confirmed_tab:
     recent = search(repo, EventQuery(days=window_days, limit=10_000))
     summaries = list_with_events(repo, recent)
     for s in summaries:
-        c = s.campaign
-        if c.source_status not in (CampaignSourceStatus.SEED, CampaignSourceStatus.CONFIRMED):
+        if s.campaign.source_status not in (
+            CampaignSourceStatus.SEED,
+            CampaignSourceStatus.CONFIRMED,
+        ):
             continue
-        with st.container(border=True):
-            st.markdown(f"### {c.name}  ({c.source_status.value})")
-            st.caption(c.description)
-            cols = st.columns(4)
-            with cols[0]:
-                st.metric("Events", s.event_count)
-            with cols[1]:
-                st.caption("Actor:")
-                st.markdown(f"**{c.actor_primary.canonical_id}**")
-            with cols[2]:
-                st.caption("Targets:")
-                for t in c.actor_targets:
-                    st.markdown(f"- {t.canonical_id}")
-            with cols[3]:
-                st.caption("Theaters:")
-                for t in c.theaters:
-                    st.markdown(f"- {t.value}")
-            if s.matched_events:
-                with st.expander(f"Linked events ({len(s.matched_events)})"):
-                    for ev in s.matched_events[:50]:
-                        st.markdown(
-                            f"- {ev.datetime_event.strftime('%Y-%m-%d')} · "
-                            f"`{ev.event_subcategory}` · {ev.headline[:120]}"
-                        )
+        render_strip(s)
 
 with queue_tab:
     st.info(

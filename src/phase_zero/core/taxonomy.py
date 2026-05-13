@@ -53,19 +53,19 @@ def cameo_for(subcategory: str) -> str | None:
 
 
 def cameo_quad(cameo_code: str | None) -> CameoQuad | None:
-    """Map a CAMEO root (first 2 digits) to its cooperation/conflict quad."""
+    """Map a CAMEO root (first 2 digits) to its canonical CAMEO QuadClass."""
     if not cameo_code:
         return None
     try:
         n = int(cameo_code[:2])
     except (ValueError, TypeError):
         return None
-    if n in {1, 2, 3}:
+    if 1 <= n <= 3:
         return CameoQuad.VERBAL_COOP
-    if n in {6, 7, 8, 9}:
+    if 4 <= n <= 9:
         return CameoQuad.MATERIAL_COOP
-    if n in {10, 11, 12, 13}:
+    if 10 <= n <= 13:
         return CameoQuad.VERBAL_CONFLICT
-    if n in {17, 18, 19, 20}:
+    if 14 <= n <= 20:
         return CameoQuad.MATERIAL_CONFLICT
     return None

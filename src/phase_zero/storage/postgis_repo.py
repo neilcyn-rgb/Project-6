@@ -15,6 +15,7 @@ from typing import Iterable
 from uuid import UUID
 
 import structlog
+import sqlalchemy as sa
 from sqlalchemy import (
     create_engine,
     delete,
@@ -103,24 +104,35 @@ class PostgisRepository:
 
             existing_id = existing.event_id
             new_count = (existing.corroboration_count or 1) + 1
+            base_idx = conn.execute(
+                select(sources.c.source_idx, sources.c.source_name).where(
+                    sources.c.event_id == existing_id
+                )
+            ).all()
+            next_idx = max((r.source_idx for r in base_idx), default=-1) + 1
+            for offs, src in enumerate(event.sources):
+                conn.execute(
+                    insert(sources).values(
+                        _source_row(existing_id, next_idx + offs, src)
+                    )
+                )
+            # Distinct named sources = independent witnesses (Carley 2020).
+            # Compute after the new rows are inserted so the count
+            # includes them.
+            independent = conn.execute(
+                select(sa.func.count(sa.distinct(sources.c.source_name))).where(
+                    sources.c.event_id == existing_id
+                )
+            ).scalar() or 1
             conn.execute(
                 update(events)
                 .where(events.c.event_id == existing_id)
                 .values(
                     corroboration_count=new_count,
+                    corroboration_independent_count=independent,
                     confidence=event.confidence,
                 )
             )
-            base_idx = conn.execute(
-                select(sources.c.source_idx).where(sources.c.event_id == existing_id)
-            ).all()
-            next_idx = max((r.source_idx for r in base_idx), default=-1) + 1
-            for offset, src in enumerate(event.sources):
-                conn.execute(
-                    insert(sources).values(
-                        _source_row(existing_id, next_idx + offset, src)
-                    )
-                )
             return False
 
     def get_event(self, event_id: str) -> IndicatorEvent | None:
@@ -433,6 +445,7 @@ def _event_row(e: IndicatorEvent) -> dict:
         "campaign_ids": list(e.campaign_ids),
         "confidence": e.confidence,
         "corroboration_count": e.corroboration_count,
+        "corroboration_independent_count": e.corroboration_independent_count,
         "tags": list(e.tags),
     }
 
@@ -560,6 +573,9 @@ def _row_to_event(row, sources: list[SourceRef]) -> IndicatorEvent:
         campaign_ids=list(_as(row.campaign_ids, [])),
         confidence=row.confidence,
         corroboration_count=row.corroboration_count,
+        corroboration_independent_count=getattr(
+            row, "corroboration_independent_count", row.corroboration_count
+        ),
         tags=list(_as(row.tags, [])),
     )
 

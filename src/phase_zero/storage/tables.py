@@ -80,6 +80,7 @@ def build_metadata(*, with_postgis: bool) -> MetaData:
         Column("campaign_ids", JSON, nullable=False),              # list[str]
         Column("confidence", Float, nullable=False, default=0.5),
         Column("corroboration_count", Integer, nullable=False, default=1),
+        Column("corroboration_independent_count", Integer, nullable=False, default=1),
         Column("tags", JSON, nullable=False),
     )
 
